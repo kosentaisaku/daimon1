@@ -3,6 +3,10 @@
 <title>高専 大問1ドリル</title>
 <meta name="claude:search" content="高専入試の数学・大問1(小問集合)を練習するドリルアプリ。8つの単元の問題が自動で作られ、ア・イ・ウのマス目に数字を入れて答える。手書きの計算欄があり、書いた数字を自動できれいな形に整える。本番形式の8問テスト、単元別練習、まちがい直しがある。白い画面に赤い大きなパネルと、1から8の楕円が並ぶモダンな見た目。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="大問1ドリル">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#141216">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#141216);--ink:light-dark(#17141a,#f5f1f3);--soft:light-dark(#f3f1f3,#232026);--card:light-dark(#fff,#141216);--hot:#e0244c;--line:light-dark(#d81f47,#ff8099);--rule:light-dark(#e2dee2,#39343d);--mute:light-dark(#67606b,#aea6b1);--sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--math:"STIX Two Text","Times New Roman",var(--sans)}
@@ -13,7 +17,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.65 var(--san
 #app{max-width:720px;margin:auto;padding:16px 16px 32px}
 h1{font-weight:900;font-size:clamp(34px,9.5vw,52px);line-height:1.08;margin:0}
 h2{font-weight:900;font-size:21px;line-height:1.3;margin:0 0 8px}p{margin:0 0 10px}b{font-weight:700}
-button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;border-radius:14px;background:none;transition:transform .12s,background .12s}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;border-radius:14px;background:none;touch-action:manipulation;transition:transform .12s,background .12s}
 button:active{transform:scale(.97)}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--line);outline-offset:2px}
 .main{background:var(--ink);color:var(--bg);font-weight:700;padding:13px 20px;width:100%}
@@ -325,6 +329,15 @@ const push=()=>{if(!user||!ready)return;clearTimeout(pushT);pushT=setTimeout(()=
 const sync=async()=>{if(!user)return;try{await pull()}catch{bad='記録を読みこめませんでした。通信を確かめて、開き直してください。'}if(view=='home')render()};
 const say=e=>/rate|429|security purposes/i.test(e?.message+e?.status+e?.code)?'メールを送りすぎました。少し待ってから、もう一度ためしてください。':/expired|invalid.*(token|otp)|token/i.test(e?.message)?'コードがちがうか、期限が切れています。':/email/i.test(e?.message)?'このメールアドレスには送れませんでした。つづりを確かめてください。':'うまくいきませんでした。通信を確かめて、もう一度ためしてください。';
 const run=async f=>{if(busy)return;busy=true;bad='';render();try{await f()}catch(e){bad=say(e)}busy=false;render()};
+const fromLink=t=>{if(!/^https:/i.test(t))return null;let u;try{u=new URL(t)}catch{}const k=u?.searchParams.get('token'),y=u?.searchParams.get('type');
+ if(!u||u.origin!==new URL(SETTINGS.url).origin||!k||!['signup','magiclink','email'].includes(y))throw Error('invalid token');return{token_hash:k,type:y}};
+// ===== ホーム画面に追加 =====
+const alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;
+let ask=null,added=false;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(view=='home')render()});
+addEventListener('appinstalled',()=>{ask=null;added=true;if(view=='home')render()});
+if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+const addBox=()=>alone||added?'':`<section class="sheet login"><h2>ホーム画面に追加</h2>${ask?'<p>アプリのように、アイコンからすぐ開けます。</p><button class="main" data-do="install">ホーム画面に追加する</button>':ios?'<p>Safariの共有ボタン(四角から上向きの矢印)を押し、「ホーム画面に追加」を選びます。</p>':'<p>ブラウザのメニューから「ホーム画面に追加」か「アプリをインストール」を選びます。</p>'}</section>`;
 const loginBox=()=>{const e=bad?`<p class="err" role="alert">${bad}</p>`:'',off=busy?'disabled':'';
  if(!sb)return`<section class="sheet login"><h2>ログイン</h2><p>${SETTINGS.url&&SETTINGS.key?'ログインの部品を読みこめませんでした。通信を確かめて、開き直してください。':'準備中です。ログインしなくても練習できます。'}</p></section>`;
  if(user)return`<section class="sheet login"><h2>ログイン中</h2><p style="overflow-wrap:anywhere">${esc(user.email||'')}</p>${e||`<p class="mute">${note1||'記録を確認しています…'}計算欄の手書きはこの端末にだけ残ります。</p>`}
@@ -332,13 +345,13 @@ const loginBox=()=>{const e=bad?`<p class="err" role="alert">${bad}</p>`:'',off=
  return`<section class="sheet login"><h2>ログイン・新規登録</h2>${step=='mail'?`<p>別の端末でも記録の続きから練習できます。パスワードはいりません。</p>
   <form id="f-mail"><label for="mail">メールアドレス</label><input id="mail" type="email" autocomplete="email" inputmode="email" required value="${esc(mail)}">
   <label class="chk"><input id="agree" type="checkbox" required ${agreed?'checked':''}><span>下の「個人情報の取りあつかい」を読みました。18歳未満の場合は、保護者にも確認しました。</span></label>${e}<button class="main" ${off}>${busy?'送っています…':'確認メールを送る'}</button></form>`
-  :`<p><span style="overflow-wrap:anywhere">${esc(mail)}</span> にメールを送りました。届いたコードを入れるか、メールのリンクを開いてください。</p>
-  <form id="f-code"><label for="code">確認コード</label><input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" required>${e}<button class="main" style="margin-top:12px" ${off}>${busy?'確認しています…':'ログイン'}</button></form><button class="sub" data-do="remail">アドレスを入れ直す・もう一度送る</button>`}
+  :`<p><span style="overflow-wrap:anywhere">${esc(mail)}</span> にメールを送りました。メールのリンクを開くとログインできます。${alone?'<br><b>ホーム画面のアプリでログインするには、リンクを長押ししてコピーし、下の欄に貼ってください。</b>':'コードが届いた場合や、リンクをコピーした場合は、下の欄に入れてください。'}</p>
+  <form id="f-code"><label for="code">リンクまたは確認コード</label><input id="code" type="text" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" required>${e}<button class="main" style="margin-top:12px" ${off}>${busy?'確認しています…':'ログイン'}</button></form><button class="sub" data-do="remail">アドレスを入れ直す・もう一度送る</button>`}
   <details style="margin-top:14px"><summary>個人情報の取りあつかい</summary><p>預かるもの: メールアドレスと、練習の記録(正誤、まちがえた問題、時間)。</p><p>使いみち: ログインの確認と、記録の保存だけに使います。広告には使いません。</p><p>保存先: 認証・データベースのサービス Supabase と、確認メールの送信サービス。</p><p>削除: ログイン後の「アカウントを削除」で、アドレスと記録を消せます。</p><p>問い合わせ: ${esc(SETTINGS.contact||'準備中')}</p></details></section>`};
 app.addEventListener('input',e=>{if(e.target.id=='mail')mail=e.target.value;if(e.target.id=='agree')agreed=e.target.checked});
 app.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.id=='f-mail'){mail=e.target.querySelector('#mail').value.trim();run(async()=>{const{error}=await sb.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});if(error)throw error;step='code'})}
- if(e.target.id=='f-code'){const token=e.target.querySelector('#code').value.trim();run(async()=>{const{error}=await sb.auth.verifyOtp({email:mail,token,type:'email'});if(error)throw error})}});
+ if(e.target.id=='f-code'){const token=e.target.querySelector('#code').value.trim();run(async()=>{const{error}=await sb.auth.verifyOtp(fromLink(token)||{email:mail,token:token.replace(/\s/g,''),type:'email'});if(error)throw error})}});
 const leave=()=>{user=null;ready=false;clearTimeout(pushT);step='mail';mail='';note1='';sure=false;agreed=false;view='home';adopt(EMPTY())};
 // ===== 計算欄: 1本の線 = [x,y,x,y,...]。横幅を1000とした座標で持つ =====
 let tool='pen',undo=[],undoOf=null,pen=false,line=null,pid=null;
@@ -394,6 +407,7 @@ function home(){
  <section class="units"><h2>単元をえらんで練習</h2>${U.map((u,i)=>`<button class="mk" data-do="unit" data-u="${i}"><strong>${i+1}</strong><b>${u[0]}</b><span class="bs" role="img" aria-label="直近${S.log[i].length}問中${S.log[i].filter(Boolean).length}問正解">${Array.from({length:10},(_,k)=>`<i class="${S.log[i][k]===1?'y':S.log[i][k]===0?'n':''}"></i>`).join('')}</span></button>`).join('')}
  <p class="mute" style="margin-top:8px">右のバーは直近10問の結果です。ぬりつぶしは正解、赤い枠は不正解。</p></section>
  <section class="sheet fix"><p class="big">${S.miss.length}</p><div><h2>まちがい直し</h2><p>${S.miss.length?`ヒントなしで正解すると消えます。${cnt.some(Boolean)?'<br>'+WHY.map((w,i)=>`${w} ${cnt[i]}問`).join('、'):''}`:'まちがえた問題がここにたまります。'}</p></div>${S.miss.length?'<button class="main" data-do="review">まちがえた問題をとき直す</button>':''}</section>
+ ${addBox()}
  ${loginBox()}
  <p class="mute" style="margin-top:18px">問題はすべて自動で作ったオリジナルです。国立高専機構の公式アプリではありません。記録は${user?'アカウントにも保存されます':saved?'この端末のブラウザにだけ残ります':'この端末では保存できません'}。</p>`}
 
@@ -422,6 +436,7 @@ const put=k=>{const c=S.cur,it=c.items[c.i];if(c.mode!='exam'&&it.st>1)return;co
  if(k=='⌫'){if(a[cur]==' '&&cur>0)cur--;a[cur]=' '}else{a[cur]=k;if(cur<a.length-1)cur++}
  it.a=a.join('').trimEnd();c.ask=0;render()};
 const act={
+ async install(){const a=ask;ask=null;if(a){a.prompt();await a.userChoice.catch(()=>{});render()}},
  remail(){step='mail';bad='';render()},askdel(){sure=true;render()},keepme(){sure=false;render()},
  logout(){run(async()=>{clearTimeout(pushT);await send();const{error}=await sb.auth.signOut({scope:'local'});if(error)throw error;leave()})},
  erase(){run(async()=>{clearTimeout(pushT);const{error}=await sb.rpc('delete_me');if(error)throw error;leave();await sb.auth.signOut({scope:'local'}).catch(()=>{})})},
