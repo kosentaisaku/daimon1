@@ -1,8 +1,8 @@
 // 電波がないときも開けるように、アプリの部品をしまっておく係。
-// つながるときは必ず新しいものを取りに行くので、更新もすぐ届く。ログインや記録の通信(supabase.co)にはさわらない。
-const BOX = 'daimon1-v1';
+// つながるときは必ず新しいものを取りに行くので、更新もすぐ届く。
+const BOX = 'daimon1-v2';
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
-const PARTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
+const PARTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 self.addEventListener('install', e => e.waitUntil(caches.open(BOX).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('daimon1-') && n !== BOX).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

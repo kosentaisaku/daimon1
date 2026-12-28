@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>高専 大問1ドリル</title>
-<meta name="claude:search" content="高専入試の数学・大問1(小問集合)を練習するドリルアプリ。8つの単元の問題が自動で作られ、ア・イ・ウのマス目に数字を入れて答える。手書きの計算欄があり、書いた数字を自動できれいな形に整える。本番形式の8問テスト、単元別練習、まちがい直しがある。白い画面に赤い大きなパネルと、1から8の楕円が並ぶモダンな見た目。">
+<meta name="claude:search" content="高専入試の数学・大問1(小問集合)を練習するドリルアプリ。8つの単元の問題が「標準」と「難しめ」の2段階で自動で作られ、ア・イ・ウのマス目に数字を入れて答える。手書きの計算欄があり、書いた数字を自動できれいな形に整える。本番形式の8問テスト、単元別練習、まちがい直しがある。白い画面に赤い大きなパネルと、1から8の楕円が並ぶモダンな見た目。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -29,10 +29,11 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--line);outline
 /* ホーム */
 .hero{background:var(--hot);color:#fff;border-radius:28px;padding:clamp(22px,6vw,40px);margin-bottom:12px}
 .hero p{margin:10px 0 0}
-.ov{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(5px,1.6vw,12px);margin:26px 0}
+.ov{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(5px,1.6vw,12px);margin:26px 0 20px}
 .ov i{display:grid;place-items:center;aspect-ratio:1/1.75;border:2px solid #fff;border-radius:99px;font:700 clamp(17px,5vw,26px)/1 var(--sans)}
 .ov .y{background:#fff;color:var(--hot)}
-.hero button{background:#fff;color:#17141a;font-weight:900;font-size:18px;width:100%;min-height:56px;border-radius:18px}
+.lv{display:flex;gap:6px;border:2px solid #fff;border-radius:99px;padding:4px;margin-bottom:12px}.lv button{flex:1;border-radius:99px;font-weight:700;color:#fff}.lv [aria-pressed=true]{background:#17141a}
+.hero .go{background:#fff;color:#17141a;font-weight:900;font-size:18px;width:100%;min-height:56px;border-radius:18px}
 .hero button:focus-visible{outline-color:#17141a}
 .units{margin:32px 0 0}
 .mk{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:4px;width:100%;text-align:left;padding:14px 4px;border-radius:0;border-top:1px solid var(--rule)}
@@ -80,11 +81,6 @@ sup{font-size:.62em;line-height:0}
 #ink{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
 .paper path{fill:none;stroke:currentColor;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 .low{margin:8px 0 0}
-.login label{display:block;font-weight:700;margin:10px 0 4px}
-.login input[type=email],.login input[type=text]{width:100%;height:50px;font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:2px solid var(--rule);border-radius:14px;padding:0 14px}
-.login input:focus-visible{outline:3px solid var(--line);outline-offset:1px}
-.login .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;margin:14px 0}.login .chk input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--hot)}
-.login .sub{background:var(--card);margin-top:8px}.err{color:var(--line);font-weight:700}
 .msg{font-weight:900;font-size:24px;line-height:1.35;margin:0 0 6px}
 .why{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.why button{background:var(--card);border-radius:99px;padding:4px 16px;font-size:14px;font-weight:700}.why .c{background:var(--hot);color:#fff}
 details{border-top:1px solid var(--rule);padding:4px 0}summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:10px;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}
@@ -92,16 +88,6 @@ summary::after{content:"";margin-left:auto;margin-right:6px;width:9px;height:9px
 summary .ox{font-size:22px;color:var(--line);width:1.2em}details .sub{background:var(--card)}
 .gap>*+*{margin-top:10px}
 </style></head><body><main id="app"><section class="hero"><h1>大問1ドリル</h1><p>読み込み中…</p></section></main>
-<script>
-// ▼▼▼ ここだけ書きかえる ▼▼▼
-const SETTINGS = {
-  url: 'https://nhxckywnjdothdbqlcad.supabase.co',      // Supabase の Project URL  例: https://xxxx.supabase.co
-  key: 'sb_publishable_ll0TyjSniCn1N3q-FraDqw_-2DvGX1Y',      // Supabase の Publishable key(anon key)。Secret key / service_role は絶対に入れない
-  contact: '',  // 問い合わせ先のメールアドレス(公開されます)
-};
-// ▲▲▲ ここだけ書きかえる ▲▲▲
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script id="gen">
 // ===== 問題を作る部分 (seedが同じなら同じ問題になる) =====
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -257,8 +243,102 @@ m4(){let[a,b,c]=pick([[3,4,5],[5,12,13]]);const k=c==5?pick([1,2,3,5,10]):pick([
  sol:[`∠ACB = 90° なので、三平方の定理より BC${SQ} = ${(c*k)**2} − ${(a*k)**2} = ${(b*k)**2}、BC = ${b*k}`,`△ABC ∽ △ACH より AB : AC = BC : CH`,`CH = ${a*k} × ${b*k} ÷ ${c*k} = ${ft(a*b*k,c)}`],
  alt:`面積を2通りで表してもよい。½×${a*k}×${b*k} = ½×${c*k}×CH。相似を探すより速い。`}},
 };
-const U=[['計算',['c1','c2','c3']],['2次方程式',['e1','e2']],['変化の割合・式の値',['r1','r2']],['関数 y = ax²',['f1','f2','f3','f4']],['確率',['p1','p2']],['データの活用',['d1','d2','d3']],['角度',['a1','a2','a3']],['長さ・面積・表面積',['m1','m2','m3','m4']]];
-const unitOf=g=>U.findIndex(u=>u[1].includes(g));
+
+// ===== 難しめの問題 =====
+Object.assign(G,{
+s1(){const[b,d,k]=until(()=>[pick([2,3]),pick([2,3,5,7]),ri(2,12)],([b,d,k])=>b!=d&&Math.abs(k-2*b)>1),a=b*d,s=k-2*b;
+ return{par:{a,b,d,k},q:`${N(`(${R(a)} − ${R(b)})${SQ} + ${F(k*d,R(d))}`)} を計算しなさい。`,ans:`${B(a+b)} ${s>0?'+':'−'} ${B(Math.abs(s))}${R(B(d))}`,
+ hint:`${R(a)} × ${R(b)} は、ルートの外に数を出せます。最後に ${R(d)} の項どうしをまとめます。`,
+ sol:[`(${R(a)} − ${R(b)})${SQ} = ${a} − 2${R(a*b)} + ${b}`,`${R(a*b)} = ${b}${R(d)} だから、${a+b} − ${2*b}${R(d)}`,`${F(k*d,R(d))} = ${k}${R(d)}`,`${a+b} − ${2*b}${R(d)} + ${k}${R(d)} = ${a+b}${sg(s)}${R(d)}`],
+ alt:`先に ${R(b)} でくくってもよい。${R(a)} − ${R(b)} = ${R(b)}(${R(d)} − 1) なので、2乗すると ${b}(${d} − 2${R(d)} + 1) = ${b*(d+1)} − ${2*b}${R(d)}。大きい数のルートが出てこないので、計算ミスが減る。`}},
+s2(){const[a,b,c]=until(()=>[pick([6,7,10,11,13,14,15]),pick([2,3,5]),ri(1,4)],([a,b,c])=>a-b-c*c!=0),k=a-b-c*c;
+ return{par:{a,b,c},q:`${N(`(${R(a)} + ${R(b)} − ${c})(${R(a)} − ${R(b)} + ${c})`)} を計算しなさい。`,ans:`${B(k)} + ${B(2*c)}${R(B(b))}`,
+ hint:`2つのかっこで、符号が逆になっている部分をひとかたまりで見ます。`,
+ sol:[`うしろのかっこは ${R(a)} − (${R(b)} − ${c}) と書ける。`,`${V('A')} = ${R(b)} − ${c} とおくと、(${R(a)} + ${V('A')})(${R(a)} − ${V('A')}) = ${a} − ${V('A')}${SQ}`,`${V('A')}${SQ} = ${b} − ${2*c}${R(b)} + ${c*c} = ${b+c*c} − ${2*c}${R(b)}`,`${a} − (${b+c*c} − ${2*c}${R(b)}) = ${n(k)} + ${2*c}${R(b)}`],
+ alt:`およその値で検算できる。${R(a)} ≒ ${Math.sqrt(a).toFixed(2)}、${R(b)} ≒ ${Math.sqrt(b).toFixed(2)} を入れると、もとの式も答えも約 ${n(+(k+2*c*Math.sqrt(b)).toFixed(1))} になる。`}},
+s3(){const[p,q,c,d]=until(()=>[ri(1,6),ri(1,6),ri(-5,5),ri(-9,9)],([p,q,c,d])=>{const b=p-q-c,D=b*b+4*(p*q+d);return c&&d&&p!=q&&b%2!=0&&D>1&&D<100&&root(D)[0]==1&&p*q+d!=0}),b=p-q-c,C=-p*q-d,D=b*b-4*C,bx=(b<0?' − ':' + ')+(Math.abs(b)==1?'':Math.abs(b))+X;
+ return{par:{p,q,c,d},q:`2次方程式 ${N(`(${X} + ${p})(${X} − ${q}) = ${cx(c,X)}${sg(d)}`)} を解きなさい。`,ans:`${X} = ${F(`${B(-b)} ± ${R(B(D))}`,B(2))}`,
+ hint:`右辺が 0 ではないので、左の形のままでは解けません。展開して「= 0」の形に直します。`,
+ sol:[`左辺を展開: ${X}${SQ}${p-q<0?' − ':' + '}${Math.abs(p-q)==1?'':Math.abs(p-q)}${X} − ${p*q}`,`右辺を移項: ${N(`${X}${SQ}${bx}${sg(C)} = 0`)}`,`解の公式で、ルートの中は ${b*b} − 4×${C<0?`(${n(C)})`:C} = ${D}`,`${X} = ${F(`${n(-b)} ± ${R(D)}`,2)}`],
+ alt:`平方完成でも解ける。${N(`(${X}${b<0?' − ':' + '}${F(Math.abs(b),2)})${SQ} = ${F(b*b,4)}${sg(-C)} = ${F(D,4)}`)}。両辺の平方根をとると同じ答えになる。解と係数の関係(高校)では、2つの解の和は ${n(-b)}、積は ${n(C)} になるので検算にも使える。`}},
+s4(){const[p,q,k,l]=until(()=>[ri(3,8),ri(1,6),ri(1,9),ri(1,9)],([p,q,k,l])=>{const D=p*p-4*q;return D>0&&root(D)[1]!=1&&k!=q&&l!=q&&k!=l}),a=V('a'),b=V('b');
+ return{par:{p,q,k,l},q:`2次方程式 ${N(`${X}${SQ} − ${p}${X} + ${q} = 0`)} の2つの解を ${a}、${b} とするとき、${N(`(${a}${SQ} − ${p}${a} + ${k})(${b}${SQ} − ${p}${b} + ${l})`)} の値を求めなさい。`,ans:B((k-q)*(l-q)),
+ hint:`解を求める必要はありません。${a} は解なので、もとの方程式に代入しても成り立ちます。`,
+ sol:[`${a} を代入すると ${a}${SQ} − ${p}${a} + ${q} = 0。つまり ${a}${SQ} − ${p}${a} = −${q}`,`同じように ${b}${SQ} − ${p}${b} = −${q}`,`(−${q} + ${k})(−${q} + ${l}) = ${k-q<0?`(${n(k-q)})`:k-q} × ${l-q<0?`(${n(l-q)})`:l-q} = ${n((k-q)*(l-q))}`],
+ alt:`高校で習う「次数下げ」の考え方。${a}${SQ} = ${p}${a} − ${q} と書きかえて代入すると、${p}${a} − ${q} − ${p}${a} + ${k} となり、${a} が消えて ${n(k-q)} が残る。2次の式を1次の式に置きかえる方法は、もっと次数が高い式でも使える。`}},
+s5(){const[p,q,r,s,b]=until(()=>[ri(1,4),ri(2,6),ri(-3,3),ri(-2,5),pick([-3,-2,-1,1,2,3])],([p,q,r,s,b])=>p<q&&r<s&&r&&s&&r+s&&p*q*Math.abs(b*(r+s))<=99),m=b*(r+s),a=-p*q*m;
+ return{par:{p,q,r,s,b},q:`関数 ${N(`${Y} = ${F(V('a'),X)}`)} で ${X} が ${p} から ${q} まで増加するときの変化の割合と、関数 ${N(`${Y} = ${cx(b,X)}${SQ}`)} で ${X} が ${n(r)} から ${n(s)} まで増加するときの変化の割合が等しくなります。${V('a')} の値を求めなさい。`,ans:`${V('a')} = ${B(a)}`,
+ hint:`数字だけで計算できる ${N(`${Y} = ${cx(b,X)}${SQ}`)} のほうから、先に変化の割合を求めます。`,
+ sol:[`${Y} = ${cx(b,X)}${SQ} では、(${n(b*s*s)}${sg(-b*r*r)}) ÷ ${s-r} = ${n(m)}`,`${Y} = ${F(V('a'),X)} では、(${F(V('a'),q)} − ${p==1?V('a'):F(V('a'),p)}) ÷ ${q-p} = −${F(V('a'),p*q)}`,`−${F(V('a'),p*q)} = ${n(m)} より ${V('a')} = ${n(a)}`],
+ alt:`変化の割合の公式を2つ使うとすぐに立式できる。${Y} = ${V('k')}${X}${SQ} なら ${V('k')}(始め + 終わり)、${Y} = ${V('a')}/${X} なら −${V('a')} ÷ (始め × 終わり)。よって −${V('a')} ÷ ${p*q} = ${n(b)} × (${n(r)}${sg(s)}) = ${n(m)}。`}},
+s6(){const[a,b]=until(()=>[pick([5,6,7,10,11,13]),pick([2,3,5,6,7])],([a,b])=>a>b),S=2*(a+b),P=a-b;
+ return{par:{a,b},q:`${N(`${X} = ${R(a)} + ${R(b)}`)}、${N(`${Y} = ${R(a)} − ${R(b)}`)} のとき、${N(`${F(Y,X)} + ${F(X,Y)}`)} の値を求めなさい。`,ans:fb(S,P),
+ hint:`先に通分します。分母は ${X}${Y}、分子は ${X}${SQ} + ${Y}${SQ} になります。`,
+ sol:[`${F(Y,X)} + ${F(X,Y)} = ${F(`${X}${SQ} + ${Y}${SQ}`,X+Y)}`,`${X} + ${Y} = 2${R(a)}、${X}${Y} = ${a} − ${b} = ${P}`,`${X}${SQ} + ${Y}${SQ} = (${X} + ${Y})${SQ} − 2${X}${Y} = ${4*a} − ${2*P} = ${S}`,P==1?`${S} ÷ 1 = ${S}`:`${F(S,P)}${gcd(S,P)>1?` = ${ft(S,P)}`:''}`],
+ alt:`分母の有理化でも解ける。${F(X,Y)} の分母と分子に ${X} をかけると ${P==1?`${X}${SQ}`:F(X+SQ,P)}、${F(Y,X)} は ${P==1?`${Y}${SQ}`:F(Y+SQ,P)} になる。${X}${SQ} = ${a+b} + 2${R(a*b)}、${Y}${SQ} = ${a+b} − 2${R(a*b)} をたすとルートが消え、分子は ${S}。`}},
+s7(){const[p,q,k,h]=until(()=>[ri(1,6),ri(1,6),ri(1,3),ri(1,4)],([p,q,k,h])=>p!=q&&gcd(k,h)==1&&p*q*(p+q)*k%(2*h)==0&&p*q*(p+q)*k/(2*h)<100),S=p*q*(p+q)*k/(2*h),m=Math.max(p,q),u=88/m,v=100/(m*m),A=[150-p*u,150-p*p*v],C=[150+q*u,150-q*q*v];
+ let d='';for(let x=-98;x<=98;x+=4)d+=(d?'L':'M')+[150+x,(150-x*x/7744*100).toFixed(1)];
+ return{par:{p,q,S},q:`図のように、関数 ${N(`${Y} = ${V('a')}${X}${SQ}`)}(${V('a')} > 0)のグラフ上に2点 A、B があり、${X} 座標はそれぞれ −${p}、${q} です。△OAB の面積が ${S} のとき、${V('a')} の値を求めなさい。`,
+ fig:svg(300,180,`${L([40,150],[260,150])}${L([150,175],[150,8])}<path d="${d}"/>${L([150,150],A)}${L([150,150],C)}${L(A,C)}${T(A[0]-12,A[1]-2,'A')}${T(C[0]+12,C[1]-2,'B')}${T(139,167,'O')}${T(270,154,X.replace(/span/g,'tspan').replace('class="v"','font-style="italic"'))}${T(163,14,'<tspan font-style="italic">y</tspan>')}`),
+ ans:`${V('a')} = ${fb(k,h)}`,hint:`直線 AB と ${Y} 軸の交点を C として、△OAC と △OBC に分けます。OC を底辺と見ます。`,
+ sol:[`A(−${p}, ${cx(p*p,V('a'))})、B(${q}, ${cx(q*q,V('a'))})`,`直線 AB の傾きは ${p==q?0:cx(q-p,V('a'))}、切片は ${cx(p*q,V('a'))}。だから OC = ${cx(p*q,V('a'))}`,`面積は ${F(1,2)} × ${cx(p*q,V('a'))} × (${p} + ${q}) = ${ft(p*q*(p+q),2)}${V('a')}`,`${ft(p*q*(p+q),2)}${V('a')} = ${S} より ${V('a')} = ${ft(k,h)}`],
+ alt:`放物線 ${Y} = ${V('a')}${X}${SQ} 上の ${X} 座標が p、q の2点を通る直線は、いつも ${Y} = ${V('a')}(p+q)${X} − ${V('a')}pq。今は p = −${p}、q = ${q} なので、切片は −${V('a')}×(−${p})×${q} = ${cx(p*q,V('a'))} とすぐに出る。`}},
+s8(){const[m,w,k,h]=until(()=>[ri(2,8),ri(3,14),ri(1,3),ri(1,4)],([m,w,k,h])=>w>m&&w<2*m&&gcd(k,h)==1&&m*m*k%h==0),M=m*m*k/h,A=h==1?cx(k,''):F(k,h);
+ return{par:{m,w,k,h},q:`関数 ${N(`${Y} = ${A}${X}${SQ}`)} について、${X} の変域が ${N(`${V('a')} ≦ ${X} ≦ ${V('a')} + ${w}`)} のとき、${Y} の変域は ${N(`0 ≦ ${Y} ≦ ${M}`)} です。${V('a')} の値を小さい順に2つ求めなさい。`,ans:`${V('a')} = ${B(-m)} 、 ${B(m-w)}`,
+ hint:`${Y} = ${M} になる ${X} は2つあります。それが変域の左はしの場合と、右はしの場合に分けます。`,
+ sol:[`${A}${X}${SQ} = ${M} を解くと ${X} = ±${m}。${Y} の最小値が 0 なので、変域は 0 をふくむ。`,`左はしが −${m} のとき ${V('a')} = −${m}。右はしは ${w-m} で、0 以上 ${m} 以下なので合う。`,`右はしが ${m} のとき ${V('a')} = ${m} − ${w} = ${n(m-w)}。左はしは −${m} 以上 0 以下なので合う。`],
+ alt:`変域の幅はいつも ${w}。放物線は左右対称なので、答えになる2つの区間も ${Y} 軸について対称になる。1つ目の区間は −${m} から ${w-m}。これを折り返すと −${w-m} から ${m} なので、${V('a')} = ${n(m-w)} もすぐ見つかる。`}},
+s9(){const k=pick([3,4,6,7,8]),z=pick([2,3,5]),C=pick([[`大の目を十の位、小の目を一の位とする2けたの整数が ${k} の倍数になる`,(a,b)=>(10*a+b)%k==0],[`大の目を ${V('a')}、小の目を ${V('b')} とするとき、2次方程式 ${N(`${X}${SQ} − ${V('a')}${X} + ${V('b')} = 0`)} の解がすべて整数になる`,(a,b)=>{const D=a*a-4*b;return D>=0&&Number.isInteger(Math.sqrt(D))}],[`大の目を ${V('a')}、小の目を ${V('b')} とするとき、${R(z+V('a')+V('b'))} が整数になる`,(a,b)=>Number.isInteger(Math.sqrt(z*a*b))],[`大の目を ${V('a')}、小の目を ${V('b')} とするとき、${N(`2${V('a')} + ${V('b')}`)} が ${k} の倍数になる`,(a,b)=>(2*a+b)%k==0]]);
+ const by=[1,2,3,4,5,6].map(a=>[1,2,3,4,5,6].filter(b=>C[1](a,b))),m=by.flat().length;
+ return{par:{m},q:`大小2つのさいころを同時に投げます。${C[0]}確率を求めなさい。ただし、どの目が出ることも同様に確からしいとします。`,ans:fb(m,36),
+ hint:`大の目を 1 から 6 まで順に決めて、条件に合う小の目を1つずつ調べます。`,
+ sol:['目の出方は全部で 36 通り。','条件に合う組: '+by.map((b,i)=>b.length?`大${i+1}→小(${b.join(', ')})`:'').filter(Boolean).join('、'),`${m} 通りあるので ${F(m,36)}${gcd(m,36)>1?` = ${ft(m,36)}`:''}`],
+ alt:`6×6 の表をかいて、条件の値を全部うめる方法が確実。値を先にうめてから ○ をつけると、条件の読みちがいと数えもれを別々に確かめられる。`}},
+s10(){const t=ri(5,9),k=ri(3,5),C=pick([[`2枚の数の和が ${k} の倍数`,(a,b)=>(a+b)%k==0],[`2枚の数の積が ${k==5?6:k} の倍数`,(a,b)=>a*b%(k==5?6:k)==0],['2枚の数の差が 2 以下',(a,b)=>b-a<=2],['2枚の数の積が偶数',(a,b)=>a*b%2==0]]),all=t*(t-1)/2,g=[];
+ for(let a=1;a<t;a++)for(let b=a+1;b<=t;b++)if(C[1](a,b))g.push([a,b]);const m=g.length,by=[];for(let a=1;a<t;a++){const y=g.filter(x=>x[0]==a).map(x=>x[1]);if(y.length)by.push(`${a}と(${y.join(', ')})`)}
+ return{par:{t,m},q:`1 から ${t} までの数が1つずつ書かれた ${t} 枚のカードがあります。同時に2枚取り出すとき、${C[0]}になる確率を求めなさい。ただし、どのカードを取り出すことも同様に確からしいとします。`,ans:fb(m,all),
+ hint:`同時に取り出すので、(1, 2) と (2, 1) は同じ1通りです。小さいほうの数を決めて数えます。`,
+ sol:[`全部の選び方は ${t} × ${t-1} ÷ 2 = ${all} 通り。`,`条件に合う組: ${by.join('、')}`,`${m} 通りあるので ${F(m,all)}${gcd(m,all)>1?` = ${ft(m,all)}`:''}`],
+ alt:`高校の余事象の考え方も使える。条件に合わない組は ${all-m} 通りなので、1 − ${F(all-m,all)} でも同じ答えになる。合わないほうが少ないときは、そちらを数えるほうが速い。全体の ${all} 通りは、高校の記号では <sub>${t}</sub>C<sub>2</sub> と書く。`}},
+s11(){const{s,a}=until(()=>{const s=Array.from({length:7},()=>ri(1,20)).sort((x,y)=>x-y);return{s,a:ri(1,20)}},({s,a})=>s[2]<a&&a<s[4]&&a!=s[3]&&(a+s[3])%2==0&&(s.reduce((x,y)=>x+y)+a)%8==0),v=[...s];for(let i=6;i>0;i--){const j=ri(0,i);[v[i],v[j]]=[v[j],v[i]]}const M=(a+s[3])/2,S=s.reduce((x,y)=>x+y)+a;
+ return{par:{s,a,M},q:`8人の小テスト(20点満点)の得点は ${v.join('、')}、${V('a')} です。中央値が ${M} 点のとき、${V('a')} の値と8人の平均値を求めなさい。`,ans:`${N(`${V('a')} = ${B(a)}`)} 、 ${N(`平均値 ${B(S/8)} 点`)}`,
+ hint:`8人なので、中央値は4番目と5番目の平均です。まず ${V('a')} 以外の7人を小さい順に並べます。`,
+ sol:[`7人を並べると ${s.join('、')}。真ん中は ${s[3]}`,`中央値が ${M} なので、4番目と5番目の和は ${2*M}`,`その2つが ${s[3]} と ${V('a')} なら ${V('a')} = ${2*M} − ${s[3]} = ${a}。${s[2]} と ${s[4]} の間にあるので、並びも合う。`,`合計 ${S} ÷ 8 = ${S/8}`],
+ alt:`ほかの場合がないことも確かめられる。${V('a')} が ${s[2]} 以下なら中央値は (${s[2]} + ${s[3]}) ÷ 2 = ${(s[2]+s[3])/2}、${s[4]} 以上なら (${s[3]} + ${s[4]}) ÷ 2 = ${(s[3]+s[4])/2}。どちらも ${M} にならない。`}},
+s12(){const[p,q,r,x]=until(()=>[ri(55,80),ri(50,85),ri(52,82),ri(8,24)],([p,q,r,x])=>(p-r)*(r-q)>0&&x*(p-r)%(r-q)==0&&x*(p-r)/(r-q)<=30&&x*(p-r)/(r-q)>=6&&x*(p-r)/(r-q)!=x),y=x*(p-r)/(r-q);
+ return{par:{p,q,r,x},q:`あるクラスのテストで、男子 ${x} 人の平均点は ${p} 点、女子の平均点は ${q} 点、クラス全体の平均点は ${r} 点でした。女子の人数を求めなさい。`,ans:`${B(y)} 人`,
+ hint:`平均点どうしをたして2でわってはいけません。「合計点」で式を立てます。`,
+ sol:[`女子を ${X} 人とすると、合計点は ${p}×${x} + ${q}${X} = ${r}(${x} + ${X})`,`${p*x} + ${q}${X} = ${r*x} + ${r}${X}`,`${N(`${q-r<0?'−':''}${Math.abs(q-r)==1?'':Math.abs(q-r)}${X} = ${n(r*x-p*x)}`)} より ${X} = ${y}`],
+ alt:`てんびんの考え方だと暗算できる。全体の平均 ${r} 点からの差は、男子が ${Math.abs(p-r)} 点、女子が ${Math.abs(r-q)} 点。人数 × 差 がつり合うので、${x} × ${Math.abs(p-r)} = ${X} × ${Math.abs(r-q)}。よって ${X} = ${y}。`}},
+s13(){const[a,c]=until(()=>[ri(18,40),ri(18,40)],([a,c])=>a+c<=68&&a+c>=44&&a!=c),z=90-a-c,O=[150,112],r=92,at=t=>[150+r*Math.cos(t*Math.PI/180),112-r*Math.sin(t*Math.PI/180)],A=at(180),Bp=at(0),C=at(2*a),D=at(2*a+2*c);
+ return{par:{A,Bp,C,D,a,c},q:`図で、線分 AB は円の直径、2点 C、D は円周上の点です。∠BAC = ${a}°、∠CAD = ${c}° のとき、∠${X} の大きさを求めなさい。`,fig:svg(300,222,`<circle cx="150" cy="112" r="92"/>${L(A,Bp)}${L(A,C)}${L(A,D)}${L(D,C)}${T(46,117,'A')}${T(254,117,'B')}${T(C[0]+11,C[1]-4,'C')}${T(D[0]-6,D[1]-8,'D')}${arc(A,Bp,C,52,a+'°')}${arc(A,C,D,38,c+'°')}${arc(C,A,D,20,'<tspan font-style="italic">x</tspan>')}`),
+ ans:`∠${X} = ${B(z)}°`,hint:`直径 AB があるので、B と D を結ぶと 90° の角ができます。`,
+ sol:['B と D を結ぶ。AB は直径なので ∠ADB = 90°',`∠DAB = ${a}° + ${c}° = ${a+c}° だから、∠ABD = 90° − ${a+c}° = ${z}°`,`∠ACD と ∠ABD は同じ弧 AD に対する円周角なので等しい。∠${X} = ${z}°`],
+ alt:`弧の長さで考えてもよい。円周角の和は、円1周分で 180°、半円分で 90°。弧 BC が ${a}°、弧 CD が ${c}° 分なので、残りの弧 AD は 90° − ${a}° − ${c}° = ${z}° 分になる。`}},
+s14(){const[b,c]=until(()=>[ri(44,76),ri(44,76)],([b,c])=>(b+c)%2==0&&b!=c&&180-b-c>=40&&180-b-c<=84),a=180-b-c,x=90+a/2,rev=rnd()<.5,tn=t=>Math.tan(t*Math.PI/180),w=200/(1/tn(b)+1/tn(c)),k=Math.min(1,140/w),P=[150-100*k,168],Q=[150+100*k,168],A=[P[0]+w*k/tn(b),168-w*k],h=200*k/(1/tn(b/2)+1/tn(c/2)),I=[P[0]+h/tn(b/2),168-h],xx='<tspan font-style="italic">x</tspan>';
+ return{par:{P,Q,A,I,a,x},q:`図の △ABC で、∠B の二等分線と ∠C の二等分線の交点を I とします。${rev?`∠BIC = ${x}°`:`∠A = ${a}°`} のとき、∠${X} の大きさを求めなさい。`,fig:svg(300,190,`${L(P,Q)}${L(P,A)}${L(Q,A)}${L(P,I)}${L(Q,I)}${T(A[0],A[1]-7,'A')}${T(P[0]-12,174,'B')}${T(Q[0]+12,174,'C')}${T(I[0],I[1]-7,'I')}${arc(A,P,Q,16,rev?xx:a+'°')}${arc(I,P,Q,10,rev?x+'°':xx)}`),
+ ans:`∠${X} = ${B(rev?a:x)}°`,hint:`∠B と ∠C を1つずつ求めることはできません。${rev?'△IBC で、半分の角2つの「和」':'∠B + ∠C の「和」'}を考えます。`,
+ sol:rev?[`△IBC で ∠IBC + ∠ICB = 180° − ${x}° = ${180-x}°`,`二等分線なので、∠B + ∠C はその2倍で ${360-2*x}°`,`∠${X} = 180° − ${360-2*x}° = ${a}°`]:[`∠B + ∠C = 180° − ${a}° = ${180-a}°`,`二等分線なので、∠IBC + ∠ICB はその半分で ${(180-a)/2}°`,`∠${X} = 180° − ${(180-a)/2}° = ${x}°`],
+ alt:`この形ではいつも ∠BIC = 90° + ∠A ÷ 2 が成り立つ。${rev?`${x}° = 90° + ∠A ÷ 2 より ∠A = ${x-90}° × 2 = ${a}°`:`90° + ${a}° ÷ 2 = ${x}°`}。I は三角形の内心(高校)で、内側にぴったり入る円の中心になる。`}},
+s15(){const r=ri(2,7),k=pick([3,4]),l=k*r,z=k==3?3:2,H=k==3?122:136;
+ return{par:{r,l},q:`図のように、底面の半径が ${r} cm、母線の長さが ${l} cm の円錐があります。底面の円周上の点 A から、側面を1周して A にもどるように糸をかけます。糸の長さが最も短くなるとき、その長さを求めなさい。`,fig:svg(300,180,`${L([150,152-H+4],[92,148])}${L([150,152-H+4],[208,148])}<path d="M92 148A58 13 0 0 0 208 148"/><path class="d" d="M92 148A58 13 0 0 1 208 148"/><path class="g" style="stroke-width:2" d="M92 148Q140 ${k==3?84:74} 178 ${k==3?90:78}"/><path class="d" style="stroke:var(--line)" d="M178 ${k==3?90:78}Q150 100 92 148"/>${T(80,154,'A')}`),
+ ans:`${B(l)}${R(B(z))} cm`,hint:`側面を切り開くと、おうぎ形になります。糸はまっすぐな線です。まず中心角を求めます。`,
+ sol:[`側面の展開図は半径 ${l} のおうぎ形。中心角は 360° × ${F(r,l)} = ${360/k}°`,`最も短い糸は、おうぎ形の両はしの A を結ぶ線分。`,k==3?`頂角 120°、等しい辺が ${l} の二等辺三角形。頂点から垂線をひくと 30°・60°・90° の三角形ができ、底辺の半分は ${ft(l,2)}${R(3)}`:`等しい辺が ${l} の直角二等辺三角形なので、辺の比は 1 : 1 : ${R(2)}`,`糸の長さは ${l}${R(z)} cm`],
+ alt:`高校の余弦定理なら、垂線をひかずに出せる。糸の長さを d とすると d${SQ} = ${l}${SQ} + ${l}${SQ} − 2×${l}×${l}×cos${360/k}°。cos${360/k}° = ${k==3?`−${F(1,2)}`:'0'} なので d${SQ} = ${z*l*l}、d = ${l}${R(z)}。`}},
+s16(){const[t,e]=until(()=>[ri(1,6),ri(3,14)],([t,e])=>{const D=e*e-2*t*t;return D>0&&e>=1.6*t&&4*t*t*root(D)[0]%3==0}),D=e*e-2*t*t,[k,m]=root(D),W=4*t*t*k/3;
+ return{par:{t,e},q:`図のように、底面が1辺 ${2*t} cm の正方形で、他の辺がすべて ${e} cm の正四角錐があります。この正四角錐の体積を求めなさい。`,fig:svg(300,180,`${L([70,140],[180,165])}${L([180,165],[235,122])}${L([70,140],[125,97],'d')}${L([125,97],[235,122],'d')}${L([152,14],[70,140])}${L([152,14],[180,165])}${L([152,14],[235,122])}${L([152,14],[125,97],'d')}${L([152,14],[152,131],'d')}${L([70,140],[235,122],'d')}`),
+ ans:m==1?`${B(W)} cm<sup>3</sup>`:`${B(W)}${R(B(m))} cm<sup>3</sup>`,hint:`高さは、頂点から底面の対角線の交点までの長さです。底面の対角線の半分を先に求めます。`,
+ sol:[`底面の対角線は ${2*t}${R(2)} cm、その半分は ${cx(t,R(2))} cm`,`高さを h とすると h${SQ} = ${e}${SQ} − (${cx(t,R(2))})${SQ} = ${e*e} − ${2*t*t} = ${D}`,`h = ${m==1?k:cx(k,R(m))} cm`,`体積は ${F(1,3)} × ${4*t*t} × ${m==1?k:cx(k,R(m))} = ${m==1?W:cx(W,R(m))} cm<sup>3</sup>`],
+ alt:`側面の三角形から求めてもよい。側面の二等辺三角形の高さの2乗は ${e*e} − ${t*t} = ${e*e-t*t}。それを斜辺、底面の辺の半分 ${t} を1辺とする直角三角形で h${SQ} = ${e*e-t*t} − ${t*t} = ${D}。同じ値になるので検算に使える。`}},
+s17(){const[a,b]=until(()=>[ri(3,9),ri(4,16)],([a,b])=>b>a&&b<2.3*a),u=Math.min(200/b,120/a),x=(b*b-a*a)/(2*b),A=[150-b*u/2,14],D=[150+b*u/2,14],P=[A[0],14+a*u],C=[D[0],14+a*u],fx=[A[0]+x*u,14],vx=D[0]-P[0],vy=D[1]-P[1],s=((C[0]-P[0])*vx+(C[1]-P[1])*vy)/(vx*vx+vy*vy),E=[2*(P[0]+s*vx)-C[0],2*(P[1]+s*vy)-C[1]],o=Math.max(0,14-E[1]),Z=q=>[q[0],q[1]+o];
+ return{par:{a,b},q:`図のように、AB = ${a} cm、AD = ${b} cm の長方形 ABCD を、対角線 BD で折ります。点 C が移った点を E、AD と BE の交点を F とするとき、AF の長さを求めなさい。`,fig:svg(300,Math.ceil(a*u+o+36),`${L(Z(A),Z(D))}${L(Z(A),Z(P))}${L(Z(P),Z(D))}${L(Z(P),Z(C),'d')}${L(Z(C),Z(D),'d')}${L(Z(P),Z(E))}${L(Z(E),Z(D))}${T(A[0]-11,18+o,'A')}${T(D[0]+11,20+o,'D')}${T(P[0]-11,P[1]+8+o,'B')}${T(C[0]+11,C[1]+8+o,'C')}${T(E[0]-10,E[1]+o+2,'E')}${T(fx[0]-9,8+o,'F')}`),
+ ans:`AF = ${fb(b*b-a*a,2*b)} cm`,hint:`折った角は等しく、錯角も等しいので、△FBD は二等辺三角形です。AF を ${X} とおきます。`,
+ sol:[`折り返しで ∠CBD = ∠FBD、錯角で ∠CBD = ∠FDB。だから FB = FD`,`AF = ${X} とすると FB = FD = ${b} − ${X}`,`△ABF で三平方の定理: ${a}${SQ} + ${X}${SQ} = (${b} − ${X})${SQ}`,`${a*a} = ${b*b} − ${2*b}${X} より ${X} = ${ft(b*b-a*a,2*b)}`],
+ alt:`相似でも求められる。BD の中点を M とすると、二等辺三角形なので FM ⊥ BD。△DMF ∽ △DAB から DF : DB = DM : DA。DF = BD${SQ} ÷ (2×${b}) = ${ft(a*a+b*b,2*b)}。AF = ${b} − ${ft(a*a+b*b,2*b)} = ${ft(b*b-a*a,2*b)}。`}},
+});
+// 単元: [名前, 標準, 難しめ]
+const U=[['計算',['c1','c2','c3'],['s1','s2']],['2次方程式',['e1','e2'],['s3','s4']],['変化の割合・式の値',['r1','r2'],['s5','s6']],['関数 y = ax²',['f1','f2','f3','f4'],['s7','s8','f4']],['確率',['p1','p2'],['s9','s10']],['データの活用',['d1','d2','d3'],['s11','s12']],['角度',['a1','a2','a3'],['s13','s14','a2']],['長さ・面積・表面積',['m1','m2','m3','m4'],['s15','s16','s17','m2']]];
+const unitOf=g=>U.findIndex(u=>u[1].includes(g)||u[2].includes(g));
 const make=(g,seed)=>{rnd=rng(seed);const q=G[g]();q.key=[...q.ans.matchAll(/\{\{(.+?)\}\}/g)].map(m=>m[1]).join('');return q};
 </script>
 <script id="nn">
@@ -301,58 +381,16 @@ const tidy=(ls,rest)=>{const R={gone:[],add:[],read:[]},go=(g,i)=>{const k=digit
 {
 const app=document.getElementById('app'),KEY='daimon1.v1',KANA='アイウエオカキクケコ',WHY=['解き方が分からない','計算ミス','読みちがい'];
 let S={log:U.map(()=>[]),miss:[],exams:[],cur:null},view='home',cur=0,saved=true;
-// 中身が変わったときだけ時刻 t を進める(端末どうしで新しいほうを選ぶため)
-let last='';
-const body=()=>JSON.stringify(S,(k,v)=>k=='t'?undefined:v);
-const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{try{localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k=='ink'?undefined:v))}catch{saved=false}}};
-const save=()=>{const j=body();if(j!==last){last=j;S.t=Date.now();push()}store()};
-// ===== ログインと記録の同期 =====
-const EMPTY=()=>({log:U.map(()=>[]),miss:[],exams:[],cur:null});
-const esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-const sb=SETTINGS.url&&SETTINGS.key&&window.supabase?window.supabase.createClient(SETTINGS.url,SETTINGS.key):null;
-let user=null,ready=false,step='mail',mail='',note1='',bad='',busy=false,sure=false,pushT=0,agreed=false;
-const good=d=>d&&Array.isArray(d.log)&&d.log.length==U.length&&Array.isArray(d.miss)&&Array.isArray(d.exams)&&d.miss.every(m=>G[m.g]&&Number.isFinite(m.s))&&(!d.cur||Array.isArray(d.cur.items)&&d.cur.items.every(m=>G[m.g]&&Number.isFinite(m.s)));
-const clean=d=>{const o={...EMPTY(),t:+d.t||0,memo:d.memo===0?0:1,neat:d.neat===0?0:1};o.log=d.log.map(l=>Array.isArray(l)?l.slice(-10).map(v=>v?1:0):[]);o.miss=d.miss.slice(-60).map(m=>({g:m.g,s:m.s,why:[0,1,2].includes(m.why)?m.why:null}));
- o.exams=d.exams.slice(-50).map(e=>({ok:+e.ok||0,sec:+e.sec||0,r:Array.isArray(e.r)?e.r.map(v=>v?1:0):undefined}));
- if(d.cur)o.cur={mode:['exam','unit','review','done'].includes(d.cur.mode)?d.cur.mode:'exam',i:Math.min(Math.max(0,d.cur.i|0),d.cur.items.length-1),sec:+d.cur.sec||0,u:d.cur.u|0,items:d.cur.items.map(m=>({g:m.g,s:m.s,a:String(m.a||'').replace(/[^0-9− ]/g,''),st:m.st|0,first:m.first==null?null:m.first?1:0}))};return o};
-const adopt=o=>{S=o;last=body();store()};
-const pull=async()=>{const me=user.id,{data,error}=await sb.from('progress').select('data').eq('user_id',me).maybeSingle();if(error)throw error;if(user?.id!==me)return;
- const far=good(data?.data)?clean(data.data):null;
- if(S.uid&&S.uid!==me)adopt({...(far||EMPTY()),uid:me}); // 別の人の記録は混ぜない
- else if(!S.uid){ // ログイン前にといた分を合わせる
-  if(far){const k=m=>m.g+m.s,h=new Set(far.miss.map(k));S={...S,log:far.log.map((l,i)=>[...l,...S.log[i]].slice(-10)),miss:[...far.miss,...S.miss.filter(m=>!h.has(k(m)))].slice(-60),exams:[...far.exams,...S.exams].slice(-50),cur:S.cur||far.cur}}
-  S.uid=me;S.t=Date.now();last=body();store()}
- else if(far&&far.t>(S.t||0))adopt({...far,uid:me});
- ready=true;await send()};
-const send=async()=>{if(!user||!ready||S.uid!==user.id)return;const{error}=await sb.from('progress').upsert({user_id:user.id,data:JSON.parse(JSON.stringify(S,(k,v)=>k=='ink'||k=='uid'?undefined:v)),updated_at:new Date().toISOString()});if(error)throw error;if(note1!='記録を保存しました。'){note1='記録を保存しました。'}bad=''};
-const push=()=>{if(!user||!ready)return;clearTimeout(pushT);pushT=setTimeout(()=>send().catch(()=>{bad='通信できず、まだサーバーに保存できていません。';if(view=='home')render()}),2000)};
-const sync=async()=>{if(!user)return;try{await pull()}catch{bad='記録を読みこめませんでした。通信を確かめて、開き直してください。'}if(view=='home')render()};
-const say=e=>/rate|429|security purposes/i.test(e?.message+e?.status+e?.code)?'メールを送りすぎました。少し待ってから、もう一度ためしてください。':/expired|invalid.*(token|otp)|token/i.test(e?.message)?'コードがちがうか、期限が切れています。':/email/i.test(e?.message)?'このメールアドレスには送れませんでした。つづりを確かめてください。':'うまくいきませんでした。通信を確かめて、もう一度ためしてください。';
-const run=async f=>{if(busy)return;busy=true;bad='';render();try{await f()}catch(e){bad=say(e)}busy=false;render()};
-const fromLink=t=>{if(!/^https:/i.test(t))return null;let u;try{u=new URL(t)}catch{}const k=u?.searchParams.get('token'),y=u?.searchParams.get('type');
- if(!u||u.origin!==new URL(SETTINGS.url).origin||!k||!['signup','magiclink','email'].includes(y))throw Error('invalid token');return{token_hash:k,type:y}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{try{localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k=='ink'?undefined:v))}catch{saved=false}}};
 // ===== ホーム画面に追加 =====
-const alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;
+const ua=navigator.userAgent,alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1,inapp=/Instagram|FBAN|FBAV|Line\/|Twitter|TikTok|musical_ly/i.test(ua);
 let ask=null,added=false;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(view=='home')render()});
 addEventListener('appinstalled',()=>{ask=null;added=true;if(view=='home')render()});
 if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-const addBox=()=>alone||added?'':`<section class="sheet login"><h2>ホーム画面に追加</h2>${ask?'<p>アプリのように、アイコンからすぐ開けます。</p><button class="main" data-do="install">ホーム画面に追加する</button>':ios?'<p>Safariの共有ボタン(四角から上向きの矢印)を押し、「ホーム画面に追加」を選びます。</p>':'<p>ブラウザのメニューから「ホーム画面に追加」か「アプリをインストール」を選びます。</p>'}</section>`;
-const loginBox=()=>{const e=bad?`<p class="err" role="alert">${bad}</p>`:'',off=busy?'disabled':'';
- if(!sb)return`<section class="sheet login"><h2>ログイン</h2><p>${SETTINGS.url&&SETTINGS.key?'ログインの部品を読みこめませんでした。通信を確かめて、開き直してください。':'準備中です。ログインしなくても練習できます。'}</p></section>`;
- if(user)return`<section class="sheet login"><h2>ログイン中</h2><p style="overflow-wrap:anywhere">${esc(user.email||'')}</p>${e||`<p class="mute">${note1||'記録を確認しています…'}計算欄の手書きはこの端末にだけ残ります。</p>`}
-  ${sure?`<p><b>アカウントと記録をすべて消しますか? 元には戻せません。</b></p><button class="main" data-do="erase" ${off}>完全に削除する</button><button class="sub" data-do="keepme">やめておく</button>`:`<button class="sub" data-do="logout" ${off}>ログアウト</button><button class="sub" data-do="askdel" ${off}>アカウントを削除</button>`}</section>`;
- return`<section class="sheet login"><h2>ログイン・新規登録</h2>${step=='mail'?`<p>別の端末でも記録の続きから練習できます。パスワードはいりません。</p>
-  <form id="f-mail"><label for="mail">メールアドレス</label><input id="mail" type="email" autocomplete="email" inputmode="email" required value="${esc(mail)}">
-  <label class="chk"><input id="agree" type="checkbox" required ${agreed?'checked':''}><span>下の「個人情報の取りあつかい」を読みました。18歳未満の場合は、保護者にも確認しました。</span></label>${e}<button class="main" ${off}>${busy?'送っています…':'確認メールを送る'}</button></form>`
-  :`<p><span style="overflow-wrap:anywhere">${esc(mail)}</span> にメールを送りました。メールのリンクを開くとログインできます。${alone?'<br><b>ホーム画面のアプリでログインするには、リンクを長押ししてコピーし、下の欄に貼ってください。</b>':'コードが届いた場合や、リンクをコピーした場合は、下の欄に入れてください。'}</p>
-  <form id="f-code"><label for="code">リンクまたは確認コード</label><input id="code" type="text" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" required>${e}<button class="main" style="margin-top:12px" ${off}>${busy?'確認しています…':'ログイン'}</button></form><button class="sub" data-do="remail">アドレスを入れ直す・もう一度送る</button>`}
-  <details style="margin-top:14px"><summary>個人情報の取りあつかい</summary><p>預かるもの: メールアドレスと、練習の記録(正誤、まちがえた問題、時間)。</p><p>使いみち: ログインの確認と、記録の保存だけに使います。広告には使いません。</p><p>保存先: 認証・データベースのサービス Supabase と、確認メールの送信サービス。</p><p>削除: ログイン後の「アカウントを削除」で、アドレスと記録を消せます。</p><p>問い合わせ: ${esc(SETTINGS.contact||'準備中')}</p></details></section>`};
-app.addEventListener('input',e=>{if(e.target.id=='mail')mail=e.target.value;if(e.target.id=='agree')agreed=e.target.checked});
-app.addEventListener('submit',e=>{e.preventDefault();
- if(e.target.id=='f-mail'){mail=e.target.querySelector('#mail').value.trim();run(async()=>{const{error}=await sb.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});if(error)throw error;step='code'})}
- if(e.target.id=='f-code'){const token=e.target.querySelector('#code').value.trim();run(async()=>{const{error}=await sb.auth.verifyOtp(fromLink(token)||{email:mail,token:token.replace(/\s/g,''),type:'email'});if(error)throw error})}});
-const leave=()=>{user=null;ready=false;clearTimeout(pushT);step='mail';mail='';note1='';sure=false;agreed=false;view='home';adopt(EMPTY())};
+// 前の版で使っていたログインの情報を、この端末から消す
+try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{}
+const addBox=()=>alone||added?'':inapp?`<section class="sheet"><h2>ブラウザで開くと便利です</h2><p>今はほかのアプリの中で開いています。記録を残すには、画面のメニュー(…)から「外部ブラウザで開く」を選び、${ios?'Safari':'Chrome'}で開いてください。</p></section>`:`<section class="sheet"><h2>ホーム画面に追加</h2>${ask?'<p>アプリのように、アイコンからすぐ開けます。</p><button class="main" data-do="install">ホーム画面に追加する</button>':ios?'<p>Safariで開き、共有ボタン(四角から上向きの矢印)から「ホーム画面に追加」を選びます。見あたらなければ「もっと見る」の中にあります。</p>':'<p>ブラウザのメニューから「ホーム画面に追加」か「アプリをインストール」を選びます。</p>'}</section>`;
 // ===== 計算欄: 1本の線 = [x,y,x,y,...]。横幅を1000とした座標で持つ =====
 let tool='pen',undo=[],undoOf=null,pen=false,line=null,pid=null;
 // 書き終わって0.8秒たったら、直前に書いた数字を整える
@@ -387,8 +425,9 @@ const seed=()=>Math.floor(Math.random()*2**31),rand=a=>a[Math.floor(Math.random(
 const mm=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 const show=(t,f)=>{let i=0;return t.replace(/\{\{(.+?)\}\}/g,(_,s)=>N([...s].map(c=>f(c,i++)).join('')))};
 const Q=it=>make(it.g,it.s);
-const start=(mode,items,u)=>{S.cur={mode,items:items.map(x=>({...x,a:'',st:0,first:null})),i:0,sec:0,u};cur=0;view='play';render();scrollTo(0,0)};
-const item=u=>({g:rand(U[u][1]),s:seed()});
+const start=(mode,items,u)=>{S.cur={mode,items:items.map(x=>({...x,a:'',st:0,first:null})),i:0,sec:0,u,lv:S.lv===0?0:1};cur=0;view='play';render();scrollTo(0,0)};
+const goal=c=>c.lv===0?720:900; // 目標の時間(秒)
+const item=u=>({g:rand(U[u][S.lv===0?1:2]),s:seed()});
 const note=(it,ok)=>{const l=S.log[unitOf(it.g)];l.push(ok?1:0);if(l.length>10)l.shift();const k=S.miss.findIndex(m=>m.g==it.g&&m.s==it.s);
   if(ok){if(k>=0)S.miss.splice(k,1)}else if(k<0){S.miss.push({g:it.g,s:it.s,why:null});if(S.miss.length>60)S.miss.shift()}};
 const A=it=>(it.a||'').padEnd(Q(it).key.length,' ');
@@ -401,15 +440,15 @@ function home(){
  const e=S.exams.at(-1),c=S.cur,cnt=WHY.map((_,i)=>S.miss.filter(m=>m.why===i).length);
  return`<section class="hero"><h1>大問1ドリル</h1><p>高専入試・数学の小問集合を、本番のように、マス目に数字を入れて練習します。</p>
  <div class="ov" role="img" aria-label="${e?.r?`前回の結果 ${e.ok}問正解`:'問1から問8'}">${U.map((_,i)=>`<i class="${e?.r?.[i]?'y':''}">${i+1}</i>`).join('')}</div>
- <button data-do="exam">本番形式で8問とく</button>
- <p>${e?`前回は8問中${e.ok}問正解、${mm(e.sec)}でした。`:'(1)から(8)まで1問ずつ。目標は12分です。'}</p></section>
+ <div class="lv" role="group" aria-label="難易度"><button data-do="lv" data-v="0" aria-pressed="${S.lv===0}">標準</button><button data-do="lv" data-v="1" aria-pressed="${S.lv!==0}">難しめ</button></div>
+ <button data-do="exam" class="go">本番形式で8問とく</button>
+ <p>${e?`前回は8問中${e.ok}問正解、${mm(e.sec)}でした。`:'(1)から(8)まで1問ずつ。目標は'+goal(S)/60+'分です。'}</p></section>
  ${c&&c.mode!='done'?`<button class="sub" data-do="resume">続きから再開する</button>`:''}
- <section class="units"><h2>単元をえらんで練習</h2>${U.map((u,i)=>`<button class="mk" data-do="unit" data-u="${i}"><strong>${i+1}</strong><b>${u[0]}</b><span class="bs" role="img" aria-label="直近${S.log[i].length}問中${S.log[i].filter(Boolean).length}問正解">${Array.from({length:10},(_,k)=>`<i class="${S.log[i][k]===1?'y':S.log[i][k]===0?'n':''}"></i>`).join('')}</span></button>`).join('')}
+ <section class="units"><h2>単元をえらんで練習(${S.lv===0?'標準':'難しめ'})</h2>${U.map((u,i)=>`<button class="mk" data-do="unit" data-u="${i}"><strong>${i+1}</strong><b>${u[0]}</b><span class="bs" role="img" aria-label="直近${S.log[i].length}問中${S.log[i].filter(Boolean).length}問正解">${Array.from({length:10},(_,k)=>`<i class="${S.log[i][k]===1?'y':S.log[i][k]===0?'n':''}"></i>`).join('')}</span></button>`).join('')}
  <p class="mute" style="margin-top:8px">右のバーは直近10問の結果です。ぬりつぶしは正解、赤い枠は不正解。</p></section>
  <section class="sheet fix"><p class="big">${S.miss.length}</p><div><h2>まちがい直し</h2><p>${S.miss.length?`ヒントなしで正解すると消えます。${cnt.some(Boolean)?'<br>'+WHY.map((w,i)=>`${w} ${cnt[i]}問`).join('、'):''}`:'まちがえた問題がここにたまります。'}</p></div>${S.miss.length?'<button class="main" data-do="review">まちがえた問題をとき直す</button>':''}</section>
  ${addBox()}
- ${loginBox()}
- <p class="mute" style="margin-top:18px">問題はすべて自動で作ったオリジナルです。国立高専機構の公式アプリではありません。記録は${user?'アカウントにも保存されます':saved?'この端末のブラウザにだけ残ります':'この端末では保存できません'}。</p>`}
+ <p class="mute" style="margin-top:18px">問題はすべて自動で作ったオリジナルです。国立高専機構の公式アプリではありません。記録は${saved?'この端末のブラウザにだけ残ります':'この端末では保存できません'}。</p>`}
 
 function play(){
  const c=S.cur,it=c.items[c.i],q=Q(it),a=A(it),ex=c.mode=='exam',u=unitOf(it.g),end=!ex&&it.st>1;
@@ -427,7 +466,7 @@ ${end?'':memo(it)}
 
 function result(){const c=S.cur,ok=c.items.filter(right).length;
  return`<div class="top"><button data-do="home">ホーム</button><span>採点結果</span></div>
- <div class="sheet"><p class="big">${ok} / 8</p><p>${mm(c.sec)} でときました。${c.sec<=720?'目標の12分以内です。':`目標の12分を ${mm(c.sec-720)} こえました。`}</p>
+ <div class="sheet"><p class="big">${ok} / 8</p><p>${mm(c.sec)} でときました。${c.sec<=goal(c)?`目標の${goal(c)/60}分以内です。`:`目標の${goal(c)/60}分を ${mm(c.sec-goal(c))} こえました。`}</p>
  ${c.items.map((it,i)=>{const q=Q(it),r=right(it);return`<details ${c.open==i?'open':''} data-n="${i}"><summary><span class="ox" aria-label="${r?'正解':'不正解'}">${r?'○':'×'}</span>(${i+1}) ${U[i][0]}</summary><div class="q">${q.q}</div>${q.fig||''}<p class="ans">あなたの答え ${show(q.ans,(_,k)=>A(it)[k]==' '?'□':A(it)[k])}</p>${myInk(it)}${solution(q,it)}<button class="sub" style="margin:12px 0" data-do="unit" data-u="${i}">この単元の類題をとく</button></details>`}).join('')}</div>
  <button class="main" style="margin-top:14px" data-do="exam">もう一度、別の8問をとく</button>`}
 
@@ -437,9 +476,7 @@ const put=k=>{const c=S.cur,it=c.items[c.i];if(c.mode!='exam'&&it.st>1)return;co
  it.a=a.join('').trimEnd();c.ask=0;render()};
 const act={
  async install(){const a=ask;ask=null;if(a){a.prompt();await a.userChoice.catch(()=>{});render()}},
- remail(){step='mail';bad='';render()},askdel(){sure=true;render()},keepme(){sure=false;render()},
- logout(){run(async()=>{clearTimeout(pushT);await send();const{error}=await sb.auth.signOut({scope:'local'});if(error)throw error;leave()})},
- erase(){run(async()=>{clearTimeout(pushT);const{error}=await sb.rpc('delete_me');if(error)throw error;leave();await sb.auth.signOut({scope:'local'}).catch(()=>{})})},
+ lv(d){S.lv=+d.v;render()},
  memo(){S.memo=S.memo===0?1:0;render()},neat(){S.neat=S.neat===0?1:0;raw=[];render()},tool(d){tool=d.t;render()},more(){const it=now();it.h=Math.round(((it.h||.8)+.4)*10)/10;render()},
  undo(){const it=now();if(undoOf==it&&undo.length){it.ink=undo.pop();raw=[];render()}},wipe(){const it=now();if(it.ink?.length){keep(it);it.ink=[];render()}},
  home(){view='home';render();scrollTo(0,0)},resume(){view='play';cur=0;render();scrollTo(0,0)},
@@ -457,9 +494,7 @@ const act={
 app.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)act[b.dataset.do](b.dataset)});
 addEventListener('keydown',e=>{if(view!='play'||!S.cur||S.cur.mode=='done'||e.ctrlKey||e.metaKey)return;const k=e.key=='Backspace'?'⌫':e.key=='-'?'−':e.key;if(/^[0-9−⌫]$/.test(k)){e.preventDefault();put(k)}});
 setInterval(()=>{const c=S.cur;if(view!='play'||!c||c.mode=='done'||document.hidden||(c.mode!='exam'&&c.items[c.i].st>1))return;c.sec++;const k=document.getElementById('clock');if(k)k.textContent=mm(c.sec);if(c.sec%5==0)save()},1000);
-const boot=d=>{try{const o=d?.S||JSON.parse(localStorage.getItem(KEY));if(o?.log){S={...S,...o};last=body()}}catch{}if(d?.view)view=d.view;cur=d?.cur||0;render()};
+const boot=d=>{try{const o=d?.S||JSON.parse(localStorage.getItem(KEY));if(o?.log)S={...S,...o}}catch{}if(d?.view)view=d.view;cur=d?.cur||0;render()};
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,view,cur}));h?.ready?h.ready(boot):boot(h?.data);
-if(sb){sb.auth.onAuthStateChange((ev,ses)=>setTimeout(()=>{const u=ses?.user||null;if(u&&user?.id!==u.id){user=u;ready=false;bad='';sync()}else if(!u&&user&&ev=='SIGNED_OUT'){leave();render()}},0));
- document.addEventListener('visibilitychange',()=>{if(document.hidden){if(user&&ready){clearTimeout(pushT);send().catch(()=>{})}}else if(user&&view=='home')sync()})}
 }
 </script></body></html>
