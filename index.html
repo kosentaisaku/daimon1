@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<title>高専 大問1ドリル</title>
+<title>高専 大問1ドリル|高専入試 数学の小問集合を無料で練習</title>
+<meta name="description" content="高専入試の数学・大問1(小問集合)を無料で練習できるアプリ。計算、2次方程式、関数、確率、データ、角度、面積の8単元を、本番形式の8問テストと単元別で何度でもとけます。登録は不要です。">
+<link rel="canonical" href="https://kosentaisaku.github.io/daimon1/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="高専 大問1ドリル">
+<meta property="og:title" content="高専 大問1ドリル"><meta property="og:description" content="高専入試の数学・大問1を、スマホで何度でも練習。無料、登録なし。">
+<meta property="og:url" content="https://kosentaisaku.github.io/daimon1/"><meta property="og:image" content="https://kosentaisaku.github.io/daimon1/ogp.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="高専 大問1ドリルの画面">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"高専 大問1ドリル","url":"https://kosentaisaku.github.io/daimon1/","description":"高専入試の数学・大問1(小問集合)を無料で練習できるアプリ。計算、2次方程式、関数、確率、データ、角度、面積の8単元を、本番形式の8問テストと単元別で何度でもとけます。登録は不要です。","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
 <meta name="claude:search" content="高専入試の数学・大問1(小問集合)を練習するドリルアプリ。8つの単元の問題が「標準」と「難しめ」の2段階で自動で作られ、ア・イ・ウのマス目に数字を入れて答える。手書きの計算欄があり、書いた数字を自動できれいな形に整える。本番形式の8問テスト、単元別練習、まちがい直しがある。白い画面に赤い大きなパネルと、1から8の楕円が並ぶモダンな見た目。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -448,6 +455,7 @@ function home(){
  <p class="mute" style="margin-top:8px">右のバーは直近10問の結果です。ぬりつぶしは正解、赤い枠は不正解。</p></section>
  <section class="sheet fix"><p class="big">${S.miss.length}</p><div><h2>まちがい直し</h2><p>${S.miss.length?`ヒントなしで正解すると消えます。${cnt.some(Boolean)?'<br>'+WHY.map((w,i)=>`${w} ${cnt[i]}問`).join('、'):''}`:'まちがえた問題がここにたまります。'}</p></div>${S.miss.length?'<button class="main" data-do="review">まちがえた問題をとき直す</button>':''}</section>
  ${addBox()}
+ <section class="units"><h2>高専入試の大問1を練習しよう</h2><p>国立高専の学力選抜では、数学の大問1に、はば広い単元から小問が出ます。このアプリでは、計算、2次方程式、変化の割合、関数 y = ax²、確率、データの活用、角度、図形の長さや面積の問題を、数字を変えて何度でもとけます。</p><p>「標準」は基本の型の確認に、「難しめ」は型を組み合わせた問題の練習に使ってください。どの問題にも、中学範囲の解き方と別解・検算がついています。</p></section>
  <p class="mute" style="margin-top:18px">問題はすべて自動で作ったオリジナルです。国立高専機構の公式アプリではありません。記録は${saved?'この端末のブラウザにだけ残ります':'この端末では保存できません'}。</p>`}
 
 function play(){
