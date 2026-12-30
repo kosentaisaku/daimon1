@@ -1,6 +1,6 @@
 // 電波がないときも開けるように、アプリの部品をしまっておく係。
 // つながるときは必ず新しいものを取りに行くので、更新もすぐ届く。
-const BOX = 'daimon1-v2';
+const BOX = 'daimon1-v3';
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const PARTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 self.addEventListener('install', e => e.waitUntil(caches.open(BOX).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));

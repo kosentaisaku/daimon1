@@ -1,100 +1,121 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>高専 大問1ドリル|高専入試 数学の小問集合を無料で練習</title>
-<meta name="description" content="高専入試の数学・大問1(小問集合)を無料で練習できるアプリ。計算、2次方程式、関数、確率、データ、角度、面積の8単元を、本番形式の8問テストと単元別で何度でもとけます。登録は不要です。">
+<meta name="description" content="高専入試の数学・大問1(小問集合)を無料で練習できるアプリ。計算、方程式、関数、確率、データ、角度、立体など12単元を、本番形式の8問と単元別で何度でもとけます。登録は不要です。">
 <link rel="canonical" href="https://kosentaisaku.github.io/daimon1/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="高専 大問1ドリル">
 <meta property="og:title" content="高専 大問1ドリル"><meta property="og:description" content="高専入試の数学・大問1を、スマホで何度でも練習。無料、登録なし。">
 <meta property="og:url" content="https://kosentaisaku.github.io/daimon1/"><meta property="og:image" content="https://kosentaisaku.github.io/daimon1/ogp.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="高専 大問1ドリルの画面">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"高専 大問1ドリル","url":"https://kosentaisaku.github.io/daimon1/","description":"高専入試の数学・大問1(小問集合)を無料で練習できるアプリ。計算、2次方程式、関数、確率、データ、角度、面積の8単元を、本番形式の8問テストと単元別で何度でもとけます。登録は不要です。","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
-<meta name="claude:search" content="高専入試の数学・大問1(小問集合)を練習するドリルアプリ。8つの単元の問題が「標準」と「難しめ」の2段階で自動で作られ、ア・イ・ウのマス目に数字を入れて答える。手書きの計算欄があり、書いた数字を自動できれいな形に整える。本番形式の8問テスト、単元別練習、まちがい直しがある。白い画面に赤い大きなパネルと、1から8の楕円が並ぶモダンな見た目。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"高専 大問1ドリル","url":"https://kosentaisaku.github.io/daimon1/","description":"高専入試の数学・大問1(小問集合)を無料で練習できるアプリ。計算、方程式、関数、確率、データ、角度、立体など12単元を、本番形式の8問と単元別で何度でもとけます。登録は不要です。","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
+<meta name="claude:search" content="高専入試の数学・大問1(小問集合)を練習するドリルアプリ。12の単元の問題が「標準」と「難しめ」の2段階で自動で作られ、ア・イ・ウのマス目に数字を入れて答える。手書きの計算欄があり、書いた数字を自動できれいな形に整える。8問が並んだ問題用紙から好きな順に選んでとく本番形式、単元別練習、まちがい直し、日替わりの「今日の1問」、問題と答えをPDFにするプリント機能がある。白い紙に黒い明朝体の、入試の問題用紙に似た見た目。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="大問1ドリル">
 <meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#141216">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho&family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#141216);--ink:light-dark(#17141a,#f5f1f3);--soft:light-dark(#f3f1f3,#232026);--card:light-dark(#fff,#141216);--hot:#e0244c;--line:light-dark(#d81f47,#ff8099);--rule:light-dark(#e2dee2,#39343d);--mute:light-dark(#67606b,#aea6b1);--sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--math:"STIX Two Text","Times New Roman",var(--sans)}
+/* 入試の問題用紙に似せる。色は黒だけ、赤は採点のときだけ使う */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#111,#ececec);--soft:light-dark(#fff,#161616);--card:light-dark(#fff,#161616);--line:var(--ink);--red:light-dark(#d3202f,#ff7a80);--rule:light-dark(#bbb,#4a4a4a);--mute:light-dark(#555,#aaa);--go:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--math:"STIX Two Text","Times New Roman","BIZ UDPMincho","Hiragino Mincho ProN","Noto Serif JP",serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.65 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
-#app{max-width:720px;margin:auto;padding:16px 16px 32px}
-h1{font-weight:900;font-size:clamp(34px,9.5vw,52px);line-height:1.08;margin:0}
-h2{font-weight:900;font-size:21px;line-height:1.3;margin:0 0 8px}p{margin:0 0 10px}b{font-weight:700}
-button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;border-radius:14px;background:none;touch-action:manipulation;transition:transform .12s,background .12s}
-button:active{transform:scale(.97)}
-button:focus-visible,summary:focus-visible{outline:3px solid var(--line);outline-offset:2px}
-.main{background:var(--ink);color:var(--bg);font-weight:700;padding:13px 20px;width:100%}
-.sub{background:var(--soft);padding:13px 16px;width:100%;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "BIZ UDPMincho","Hiragino Mincho ProN","Noto Serif JP",serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#app{max-width:680px;margin:auto;padding:20px 20px 40px}
+h1,h2{font-weight:400;margin:0}h2{font-size:19px;line-height:1.5;margin-bottom:6px}p{margin:0 0 8px}b{font-family:var(--go);font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;border-radius:0;background:none}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.main{background:var(--ink);color:var(--bg);font-family:var(--go);font-weight:700;padding:11px 18px;width:100%}
+.sub{border:1px solid var(--ink);font-family:var(--go);padding:11px 14px;width:100%}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.sheet{background:var(--soft);border-radius:22px;padding:20px;margin-top:14px}
-.mute{color:var(--mute);font-size:14px}
+.sheet{border-top:1px solid var(--ink);padding:16px 0 4px;margin-top:22px}
+.mute{color:var(--mute);font-size:13px;line-height:1.7}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* ホーム */
-.hero{background:var(--hot);color:#fff;border-radius:28px;padding:clamp(22px,6vw,40px);margin-bottom:12px}
-.hero p{margin:10px 0 0}
-.ov{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(5px,1.6vw,12px);margin:26px 0 20px}
-.ov i{display:grid;place-items:center;aspect-ratio:1/1.75;border:2px solid #fff;border-radius:99px;font:700 clamp(17px,5vw,26px)/1 var(--sans)}
-.ov .y{background:#fff;color:var(--hot)}
-.lv{display:flex;gap:6px;border:2px solid #fff;border-radius:99px;padding:4px;margin-bottom:12px}.lv button{flex:1;border-radius:99px;font-weight:700;color:#fff}.lv [aria-pressed=true]{background:#17141a}
-.hero .go{background:#fff;color:#17141a;font-weight:900;font-size:18px;width:100%;min-height:56px;border-radius:18px}
-.hero button:focus-visible{outline-color:#17141a}
-.units{margin:32px 0 0}
-.mk{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:4px;width:100%;text-align:left;padding:14px 4px;border-radius:0;border-top:1px solid var(--rule)}
-.mk:hover{background:var(--soft)}
-.mk strong{font-weight:900;font-size:24px;line-height:1;color:var(--line)}
-.mk b{font-size:16px;line-height:1.35}
-.bs{display:flex;gap:4px}
-.bs i{width:7px;height:22px;border-radius:9px;background:var(--rule)}
-.bs .y{background:var(--ink)}.bs .n{background:none;border:2px solid var(--line)}
-.fix{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center}
-.fix button{grid-column:1/-1;margin-top:10px;background:var(--ink);color:var(--bg)}.fix h2,.fix p{margin:0}
-.big{font-weight:900;font-size:60px;line-height:1.05;margin:0}
+/* 表紙 */
+.cover{text-align:center;padding-top:4px}
+.cover h1{font-size:clamp(30px,8.6vw,42px);line-height:1.3;border:1px solid var(--ink);padding:18px 8px;margin:10px 0 6px;letter-spacing:.08em}
+.cover h1 small{display:block;font-size:15px;letter-spacing:.04em}
+.note{text-align:left;border:1px solid var(--ink);padding:14px 16px 12px;margin:16px 0}
+.note h2{text-align:center;letter-spacing:1em;text-indent:1em;font-size:17px;margin-bottom:4px}
+.note ol{margin:0;padding-left:1.5em;font-size:15px;line-height:1.85}
+.lv{display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;border:1px solid var(--ink);margin-bottom:10px;font-size:15px}.lv span{padding:0 14px;border-right:1px solid var(--ink);line-height:46px}
+.lv button{font-size:16px}.lv button::before{content:"";display:inline-block;width:13px;height:20px;border:1px solid var(--ink);border-radius:50%;margin-right:9px;vertical-align:-4px}.lv [aria-pressed=true]::before{background:var(--ink)}
+.go{background:var(--ink);color:var(--bg);width:100%;min-height:54px;font:700 17px var(--go)}
+.last{margin:12px 0 0;font-size:15px}.marks{display:grid;grid-template-columns:repeat(8,1fr);margin:0;font-size:13.5px}.last i{font-style:normal}.last em{font:700 15px var(--go);color:var(--red);margin-left:1px}
+/* 単元 */
+.units{margin:30px 0 0}
+.mk{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;width:100%;text-align:left;padding:10px 0;border-top:1px solid var(--rule)}.units .mk:last-of-type{border-bottom:1px solid var(--rule)}
+.mk:hover b{text-decoration:underline;text-underline-offset:4px}
+.mk strong{font-weight:400;font-size:17px}.mk b{font:inherit;font-size:17px;line-height:1.4}
+.bs{display:flex;gap:3px}.bs i{width:9px;height:15px;border:1px solid var(--rule);border-radius:50%}
+.bs .y{background:var(--ink);border-color:var(--ink)}.bs .n{border-color:var(--red);background:linear-gradient(to top right,transparent 42%,var(--red) 42% 58%,transparent 58%)}
+.day{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}.day p{margin:0}.day button,.day .mute{grid-column:1/-1}
+.run{font-size:14px;white-space:nowrap}.run b{font:400 30px/1 var(--math);margin-right:3px}
+.fix{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center}.fix>.big{order:2;font-size:30px}.fix>.big::after{content:"問";font-size:14px;margin-left:3px}.fix button{order:3;grid-column:1/-1;margin-top:8px}.fix h2,.fix p{margin:0}
+.big{font:400 54px/1.1 var(--math);margin:0}
 /* 問題 */
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700}
-.top button{padding:4px 16px;background:var(--soft);border-radius:99px}
-#clock{font-variant-numeric:tabular-nums}
-.nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:14px}
-.nav button{border:2px solid var(--rule);font-weight:700;border-radius:99px;font-size:16px;padding:0}
-.nav .f{background:var(--soft);border-color:var(--ink)}.nav .c{background:var(--hot);border-color:var(--hot);color:#fff}
-.ask{padding:22px 2px 6px}
-.q,.sol{font-family:var(--math);font-size:19px;line-height:1.95}
-.sol{font-size:17px}.sol h2{font-family:var(--sans);font-size:17px}.sol ol{margin:0;padding-left:1.4em}
-.ans{font-family:var(--math);font-size:22px;line-height:2.4;margin:14px 0 0}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px}
-.fr>span+span{border-top:1.5px solid currentColor}.fr>span{padding:2px 4px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;border-bottom:1px solid var(--ink)}
+.top button{padding:4px 12px 4px 0;font-family:var(--go);font-size:14px;text-decoration:underline;text-underline-offset:4px}#clock{font-family:var(--math);font-variant-numeric:tabular-nums}
+.nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.nav button{font:15px var(--math);padding:0}.nav .f{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}.nav .c{background:var(--ink);color:var(--bg);text-decoration:none}
+.ask{padding:18px 0 6px}
+.q,.sol{font-family:var(--math);font-size:18px;line-height:1.95}.sol{font-size:16.5px}.sol h2{font-size:17px}.sol ol{margin:0;padding-left:1.5em}
+.no{display:inline-block;border:1px solid var(--ink);font:700 15px/22px var(--go);width:24px;text-align:center;margin-right:8px}
+.ans{font-family:var(--math);font-size:21px;line-height:2.3;margin:12px 0 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px}.fr>span+span{border-top:1.2px solid currentColor}.fr>span{padding:2px 4px}
 .rt{display:inline-block;position:relative;white-space:nowrap;line-height:1.15;padding-left:.62em;margin:0 2px 0 1px}
-.rt>svg{position:absolute;left:0;top:0;width:.62em;height:100%;overflow:visible}.rt path{fill:none;stroke:currentColor;stroke-width:1.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.rt>span{display:inline-block;border-top:1.5px solid currentColor;padding:2px 2px 0 1px}
+.rt>svg{position:absolute;left:0;top:0;width:.62em;height:100%;overflow:visible}.rt path{fill:none;stroke:currentColor;stroke-width:1.2px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.rt>span{display:inline-block;border-top:1.2px solid currentColor;padding:2px 2px 0 1px}
+.sys{display:inline-flex;flex-direction:column;vertical-align:middle;position:relative;padding-left:15px;line-height:1.55;margin:2px 4px;white-space:nowrap}.sys>svg{position:absolute;left:1px;top:2px;width:10px;height:calc(100% - 4px)}.sys path{fill:none;stroke:currentColor;stroke-width:1.2px;vector-effect:non-scaling-stroke}
+.tb{border-collapse:collapse;margin:8px auto;font:15px/1.5 var(--math);text-align:center}.tb th,.tb td{border:1px solid var(--ink);padding:1px 10px;font-weight:400}#app.fit .tb{font-size:14px;line-height:1.38;margin:2px auto}
 .nb{white-space:nowrap}.v{font-style:italic;font-family:"STIX Two Text","Times New Roman",serif}
 sup{font-size:.62em;line-height:0}
-.cell{width:42px;height:48px;border-radius:12px;margin:2px;padding:0;background:var(--soft);color:var(--mute);font:500 15px/1 var(--sans);vertical-align:middle}
-.cell.in{color:var(--ink);font-size:24px;font-weight:700}.cell.cur{background:var(--card);box-shadow:inset 0 0 0 2.5px var(--line)}
-.a{font-weight:700;color:var(--line)}
-.fig{display:block;width:100%;max-width:360px;margin:10px auto;color:var(--ink)}
+.cell{width:38px;height:44px;border:1px solid var(--ink);margin:0;margin-left:-1px;padding:0;font:15px/1 var(--go);color:var(--mute);vertical-align:middle;position:relative}.nb>.cell:first-child{margin-left:2px}
+.cell.in{color:var(--ink);font-size:22px}.cell.cur{outline:2.5px solid var(--ink);outline-offset:-2px;z-index:1}
+.a{font-weight:700;color:var(--red)}
+.fig{display:block;width:100%;max-width:340px;margin:8px auto;color:var(--ink)}
 .fig text{font:15px "STIX Two Text","Times New Roman",serif;fill:currentColor;text-anchor:middle}
-.fig path,.fig line,.fig circle,.fig ellipse,.fig rect{fill:none;stroke:currentColor;stroke-width:1.5}
-.fig .d{stroke-dasharray:5 4}.fig .g{stroke:var(--line);stroke-width:.6}.fig .dot{fill:currentColor}
-.pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:16px;position:sticky;bottom:0;background:var(--bg);padding:8px 0}
-.pad button{background:var(--soft);font-size:23px;font-weight:700;height:54px}
-.pad button:active{background:var(--rule)}
-.memo{margin-top:14px}
-.tools{display:flex;gap:6px;margin-bottom:8px}.tools button{flex:1 1 auto;background:var(--soft);font-size:14px;font-weight:700;padding:0 8px;white-space:nowrap}
-.tools .c{background:var(--ink);color:var(--bg)}.tools button:disabled{opacity:.4;cursor:default}
-.paper{display:block;width:100%;border-radius:18px;border:2px solid var(--rule);color:var(--ink);background:radial-gradient(var(--rule) 1.2px,transparent 1.3px) 0 0/22px 22px}
-#ink{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
-.paper path{fill:none;stroke:currentColor;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-.low{margin:8px 0 0}
-.msg{font-weight:900;font-size:24px;line-height:1.35;margin:0 0 6px}
-.why{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.why button{background:var(--card);border-radius:99px;padding:4px 16px;font-size:14px;font-weight:700}.why .c{background:var(--hot);color:#fff}
-details{border-top:1px solid var(--rule);padding:4px 0}summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:10px;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}
-summary::after{content:"";margin-left:auto;margin-right:6px;width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg)}details[open] summary::after{transform:rotate(225deg)}
-summary .ox{font-size:22px;color:var(--line);width:1.2em}details .sub{background:var(--card)}
-.gap>*+*{margin-top:10px}
-</style></head><body><main id="app"><section class="hero"><h1>大問1ドリル</h1><p>読み込み中…</p></section></main>
+.fig path,.fig line,.fig circle,.fig ellipse,.fig rect{fill:none;stroke:currentColor;stroke-width:1.2}.fig .d{stroke-dasharray:5 4}.fig .g{stroke:var(--mute);stroke-width:.5}.fig .dot{fill:currentColor}
+/* 問題用紙: 8問を見渡して、選んだ問題を大きくする */
+.pq{display:block;padding:14px 0 16px;border-bottom:1px solid var(--rule);cursor:pointer}.pq:hover .q{text-decoration:none;background:light-dark(#f4f4f4,#242424)}.pq:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pq .q{font-size:15.5px;line-height:1.8}.pq .fig{max-width:230px;margin:4px auto}.pq .ans{font-size:17px;margin:4px 0 0;line-height:1.9;text-align:right}
+.pq .cell{display:inline-grid;place-items:center;width:27px;height:27px;font-size:12px}.pq .cell.in{font-size:17px}
+.lead{font-size:17px;margin:14px 0 0}.took{margin-left:auto;font:14px var(--math);color:var(--mute)}.took+*{margin:0}summary:has(.took)::after{margin-left:0}
+/* 上に問題、下に入力欄を固定して1画面でとける */
+#app.fit{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:4px 18px 8px}
+#app.fit .nav button{min-height:38px}
+#app.fit .ask{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:9px 0 4px}
+#app.fit .q{font-size:17px;line-height:1.72}#app.fit .fig{width:auto;max-width:100%;height:min(24dvh,170px);margin:2px auto 0}
+.dock{flex:none;border-top:1px solid var(--ink);padding-top:8px}
+.dock .ans{margin:0 0 9px;line-height:1.5;font-size:20px}.dock .cell{height:40px}.dock .fr{line-height:1.1}.dock .fr>span{padding:2px 3px}
+.dock .row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:9px}.dock .row button{padding:6px 4px;min-height:48px;white-space:nowrap;font-size:15px}
+.stay{position:sticky;bottom:0;background:var(--bg);padding:10px 0;margin-top:14px}
+.pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.pad button{border:1px solid var(--ink);border-radius:50%;font:21px var(--go);height:46px;touch-action:manipulation}.pad button:active{background:var(--ink);color:var(--bg)}
+.tools{display:flex;margin-bottom:7px}.tools button{flex:1 1 auto;border:1px solid var(--ink);margin-left:-1px;font:14px var(--go);padding:0 6px;white-space:nowrap}
+.tools .c{background:var(--ink);color:var(--bg)}.tools button:disabled{color:var(--rule);cursor:default}
+.paper{display:block;width:100%;border:1px solid var(--ink);color:var(--ink)}
+#ink{height:36dvh;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}#ink.tall{height:56dvh}
+.paper path{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.msg{font-size:22px;line-height:1.4;margin:0 0 6px}
+.why{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.why button{border:1px solid var(--ink);padding:4px 12px;font:14px var(--go)}.why .c{background:var(--ink);color:var(--bg)}
+details{border-top:1px solid var(--rule);padding:2px 0}summary{cursor:pointer;min-height:50px;display:flex;align-items:center;gap:10px;list-style:none;font-size:17px}summary::-webkit-details-marker{display:none}
+summary::after{content:"ひらく";margin-left:auto;font:13px var(--go);color:var(--mute)}details[open] summary::after{content:"とじる"}
+/* プリント */
+.form{display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--ink);margin:8px 0 10px}.form label{padding:0 14px;line-height:46px;border-right:1px solid var(--ink);font-size:15px}.form label:nth-of-type(n+2),.form select:nth-of-type(n+2){border-top:1px solid var(--ink)}
+.form select{font:16px var(--go);color:var(--ink);background:var(--bg);border:0;border-radius:0;height:46px;padding:0 10px;width:100%}.form select:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+.pp{padding-bottom:26px}.pp+.pp{border-top:1px dashed var(--rule);padding-top:20px}.ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:4px;font-size:14px}.ph b{font:20px "BIZ UDPMincho","Hiragino Mincho ProN",serif}
+.pi{margin-top:16px;display:flow-root}.pi .q{font-size:16px;line-height:1.85}.pi .fig{max-width:240px}.pi .ans{font-size:18px;line-height:2;margin:4px 0 0;text-align:right}
+.pi .cell{display:inline-grid;place-items:center;width:30px;height:27px;font-size:12px}
+.pa{margin-top:12px;padding-top:8px;border-top:1px solid var(--rule)}.pa .ans{font-size:18px;margin:0;line-height:1.9}.pa .sol,.pa .sol ol{font-size:14.5px;line-height:1.75}.pa p{margin:2px 0}
+.a4{position:absolute;left:-9999px;top:0;width:665px;color-scheme:light;background:#fff;color:#111;font-size:14px;line-height:1.7}
+.a4 .pp,.a4 .pp+.pp{border:0;padding:0}.a4 .ph{font-size:12.5px}.a4 .ph b{font-size:18.5px}
+.a4 .pi{margin:0;padding-top:19px;min-height:216px}.a4 .pi .q{font-size:14.7px;line-height:1.85}.a4 .pi .fig{float:right;width:212px;margin:4px 0 4px 23px}.a4 .pi .tb{float:right;font-size:12.7px;line-height:1.4;margin:4px 0 4px 23px}.a4 .pi .ans{font-size:16.7px;text-align:left;margin-top:8px}
+.a4 .pi .cell{width:32px;height:26px;font-size:11.3px}
+.a4 .pa{margin:0;padding:11px 0 0;border:0;border-top:1px solid #bbb}.a4 .pa .ans{font-size:16px}.a4 .pa .sol,.a4 .pa .sol ol{font-size:12.7px;line-height:1.65}.a4 .pa>div{padding-bottom:10px}
+.ox{font-size:26px;line-height:1;color:var(--red);width:1.1em}.gap>*+*{margin-top:10px}
+</style></head><body><main id="app"><section class="cover"><h1>大問1ドリル</h1><p>読み込み中…</p></section></main>
 <script id="gen">
 // ===== 問題を作る部分 (seedが同じなら同じ問題になる) =====
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -343,8 +364,112 @@ s17(){const[a,b]=until(()=>[ri(3,9),ri(4,16)],([a,b])=>b>a&&b<2.3*a),u=Math.min(
  sol:[`折り返しで ∠CBD = ∠FBD、錯角で ∠CBD = ∠FDB。だから FB = FD`,`AF = ${X} とすると FB = FD = ${b} − ${X}`,`△ABF で三平方の定理: ${a}${SQ} + ${X}${SQ} = (${b} − ${X})${SQ}`,`${a*a} = ${b*b} − ${2*b}${X} より ${X} = ${ft(b*b-a*a,2*b)}`],
  alt:`相似でも求められる。BD の中点を M とすると、二等辺三角形なので FM ⊥ BD。△DMF ∽ △DAB から DF : DB = DM : DA。DF = BD${SQ} ÷ (2×${b}) = ${ft(a*a+b*b,2*b)}。AF = ${b} − ${ft(a*a+b*b,2*b)} = ${ft(b*b-a*a,2*b)}。`}},
 });
-// 単元: [名前, 標準, 難しめ]
-const U=[['計算',['c1','c2','c3'],['s1','s2']],['2次方程式',['e1','e2'],['s3','s4']],['変化の割合・式の値',['r1','r2'],['s5','s6']],['関数 y = ax²',['f1','f2','f3','f4'],['s7','s8','f4']],['確率',['p1','p2'],['s9','s10']],['データの活用',['d1','d2','d3'],['s11','s12']],['角度',['a1','a2','a3'],['s13','s14','a2']],['長さ・面積・表面積',['m1','m2','m3','m4'],['s15','s16','s17','m2']]];
+
+// ===== 過去6回の大問1に出ていた単元を追加 =====
+const lin=(a,b)=>`${cx(a,X)}${b<0?' − ':' + '}${Math.abs(b)==1?'':Math.abs(b)}${Y}`,pn=x=>x<0?`(${n(x)})`:x;
+const SYS=(a,b)=>`<span class="sys"><svg viewBox="0 0 10 60" preserveAspectRatio="none" aria-hidden="true"><path d="M9 1Q4 1 4 8V24Q4 30 1 30Q4 30 4 36V52Q4 59 9 59"/></svg><span>${a}</span><span>${b}</span></span>`;
+const TB=(h,rows)=>`<table class="tb"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+const sup3='<sup>3</sup>',ax=V('a'),bx=V('b');
+Object.assign(G,{
+n1(){const[a,b,c,d,e,f]=until(()=>[ri(1,5),ri(2,9),ri(1,5),ri(2,9),ri(1,7),ri(2,9)],([a,b,c,d,e,f])=>gcd(a,b)==1&&gcd(c,d)==1&&gcd(e,f)==1&&a<b&&c<d&&e!=f&&(()=>{const p=a*d*e-c*f*b,q=b*d*e,g=gcd(p,q);return p&&Math.abs(p/g)<20&&q/g<=30&&q/g>1})()),p=a*d*e-c*f*b,q=b*d*e;
+ return{par:{v:a/b-c/d/(e/f)},q:`${N(`${F(a,b)} − ${F(c,d)} ÷ ${F(e,f)}`)} を計算しなさい。`,ans:fb(p,q),hint:'わり算が先です。分数でわるときは、逆数をかけます。',
+ sol:[`${F(c,d)} ÷ ${F(e,f)} = ${F(c,d)} × ${F(f,e)} = ${ft(c*f,d*e)}`,`${F(a,b)} − ${ft(c*f,d*e)} を通分して計算する。`,`答えは ${ft(p,q)}`],
+ alt:`分母をはらう方法で検算できる。もとの式全体に ${q/gcd(p,q)} をかけると ${n(p/gcd(p,q))} になるはず。${F(a*q/gcd(p,q),b)} − ${ft(c*f*q/gcd(p,q),d*e)} = ${n(p/gcd(p,q))} となれば正しい。`}},
+n2(){const[a,b,p,q,r,s]=until(()=>[ri(1,7),ri(2,8),ri(1,5),ri(2,6),ri(1,9),ri(2,9)],([a,b,p,q,r,s])=>gcd(a,b)==1&&gcd(p,q)==1&&gcd(r,s)==1&&r!=s&&(()=>{const u=a*q*q*r-p*p*s*b,v=b*q*q*r,g=gcd(u,v);return u&&Math.abs(u/g)<30&&v/g<=30&&v/g>1})()),u=a*q*q*r-p*p*s*b,v=b*q*q*r;
+ return{par:{v:a/b-(p/q)**2/(r/s)},q:`${N(`${F(a,b)} − (−${F(p,q)})${SQ} ÷ ${r==1?F(1,s):F(r,s)}`)} を計算しなさい。`,ans:fb(u,v),hint:'2乗、わり算、ひき算の順です。(−□)² は正の数になります。',
+ sol:[`(−${F(p,q)})${SQ} = ${F(p*p,q*q)}`,`${F(p*p,q*q)} ÷ ${F(r,s)} = ${F(p*p,q*q)} × ${r==1?s:F(s,r)} = ${ft(p*p*s,q*q*r)}`,`${F(a,b)} − ${ft(p*p*s,q*q*r)} = ${ft(u,v)}`],
+ alt:`ミスが多いのは「−( )²」の符号。(−${F(p,q)})${SQ} は正だが、その前に − があるので、ひくことに変わりはない。先に「${F(a,b)} から正の数をひく」と読んでから計算すると、答えが ${F(a,b)} より小さいかどうかで確かめられる。`}},
+n3(){const[a,b,c,d,x,y]=until(()=>[ri(1,5),pick([-4,-3,-2,-1,1,2,3,4]),ri(1,5),pick([-5,-4,-3,-2,-1,1,2,3,4,5]),ri(-6,6),ri(-6,6)],([a,b,c,d,x,y])=>a*d-b*c&&x&&y&&a!=c&&!(a==1&&c==1)&&Math.abs(b)!=Math.abs(d)),e=a*x+b*y,f=c*x+d*y,g=Math.abs(b*d)/gcd(b,d),m=g/Math.abs(b),k=g/Math.abs(d),s=b*d<0?1:-1,L=a*m+s*c*k,Z=e*m+s*f*k;
+ return{par:{a,b,c,d,e,f},q:`連立方程式 ${SYS(`${lin(a,b)} = ${n(e)}`,`${lin(c,d)} = ${n(f)}`)} を解きなさい。`,ans:`${N(`${X} = ${B(x)}`)} 、 ${N(`${Y} = ${B(y)}`)}`,hint:`${Y} の係数の大きさをそろえて、${Y} を消します。`,
+ sol:[`上の式を ${m} 倍、下の式を ${k} 倍して ${Y} の係数を ${g} にそろえる。`,`${s>0?'たす':'ひく'}と ${cx(L,X)} = ${n(Z)} となり、${X} = ${n(x)}`,`上の式に代入して ${n(a*x)}${b<0?' − ':' + '}${Math.abs(b)==1?'':Math.abs(b)}${Y} = ${n(e)} より ${Y} = ${n(y)}`],
+ alt:`高校で習う行列の考え方(クラメルの公式)なら、${X} = (${n(e)}×${pn(d)} − ${pn(b)}×${pn(f)}) ÷ (${a}×${pn(d)} − ${pn(b)}×${c}) = ${n(e*d-b*f)} ÷ ${pn(a*d-b*c)} = ${n(x)} と1回で出せる。分母は、2つの式の係数を「ななめにかけてひく」と覚える。`}},
+n4(){const[p,q,x,y]=until(()=>[ri(5,12)*10,ri(8,18)*10,ri(3,12),ri(3,12)],([p,q,x,y])=>q>p&&x!=y),T=x+y,C=p*x+q*y;
+ return{par:{p,q,T,C},q:`1個 ${p} 円のりんごと1個 ${q} 円のなしを合わせて ${T} 個買うと、代金は ${C} 円でした。りんごとなしをそれぞれ何個買いましたか。`,ans:`${N(`りんご ${B(x)} 個`)} 、 ${N(`なし ${B(y)} 個`)}`,hint:'「個数の合計」と「代金の合計」で、式を2つ作ります。',
+ sol:[`りんごを ${X} 個、なしを ${Y} 個とすると ${X} + ${Y} = ${T}、${p}${X} + ${q}${Y} = ${C}`,`上の式を ${p} 倍して下からひくと ${q-p}${Y} = ${C-p*T}`,`${Y} = ${y}、${X} = ${T} − ${y} = ${x}`],
+ alt:`式を使わない「つるかめ算」でもとける。全部りんごなら ${p*T} 円。実際は ${C-p*T} 円多い。1個をなしにかえるごとに ${q-p} 円ふえるので、なしは ${C-p*T} ÷ ${q-p} = ${y} 個。`}},
+n5(){const[x,y,a,b,p,q,r,s]=until(()=>[ri(-4,5),ri(-4,5),ri(-5,5),ri(-5,5),ri(1,3),pick([-2,-1,1,2]),ri(1,4),pick([-3,-2,-1,1,2,3])],([x,y,a,b,p,q,r,s])=>x&&y&&a&&b&&a!=b&&Math.abs(x)!=Math.abs(y)&&p*s-q*r&&!(p==r)),c=a*x+b*y,d=b*x-a*y,e=p*x+q*y,f=r*x+s*y,AX=`${ax}${X} + ${bx}${Y}`,BX=`${bx}${X} − ${ax}${Y}`;
+ return{par:{c,d,e,f,p,q,r,s},q:`${X}、${Y} についての2つの連立方程式 ${SYS(`${lin(p,q)} = ${n(e)}`,`${AX} = ${n(c)}`)} と ${SYS(`${lin(r,s)} = ${n(f)}`,`${BX} = ${n(d)}`)} の解が等しいとき、${ax}、${bx} の値を求めなさい。`,ans:`${N(`${ax} = ${B(a)}`)} 、 ${N(`${bx} = ${B(b)}`)}`,
+ hint:`解が同じなので、4つの式はどれも同じ ${X}、${Y} で成り立ちます。文字 ${ax}、${bx} のない2つの式を先に組み合わせます。`,
+ sol:[`${lin(p,q)} = ${n(e)} と ${lin(r,s)} = ${n(f)} を解くと ${X} = ${n(x)}、${Y} = ${n(y)}`,`残りの2つに代入: ${cx(x,ax)}${y<0?' − ':' + '}${Math.abs(y)==1?'':Math.abs(y)}${bx} = ${n(c)}、${cx(x,bx)}${y<0?' + ':' − '}${Math.abs(y)==1?'':Math.abs(y)}${ax} = ${n(d)}`,`これを ${ax}、${bx} の連立方程式として解くと ${ax} = ${n(a)}、${bx} = ${n(b)}`],
+ alt:`最後の連立は、2乗の和を使うと速い。${ax} = (${n(c)}×${X} − ${pn(d)}×${Y}) ÷ (${X}${SQ} + ${Y}${SQ}) = ${n(c*x-d*y)} ÷ ${x*x+y*y} = ${n(a)}、${bx} = (${n(c)}×${Y} + ${pn(d)}×${X}) ÷ ${x*x+y*y} = ${n(b)}。もとの4つの式に代入すれば必ず検算できる。`}},
+n6(){const[x,y,p,q]=until(()=>[ri(4,15)*20,ri(4,15)*20,pick([5,10,15,20]),pick([5,10,15,20])],([x,y,p,q])=>x!=y&&p!=q&&x*p/100!=y*q/100),T=x+y,D=(x*p-y*q)/100;
+ return{par:{T,D,p,q},q:`ある学校の昨年の生徒数は、男女合わせて ${T} 人でした。今年は昨年と比べて男子が ${p}% ふえ、女子が ${q}% へったので、全体で ${Math.abs(D)} 人${D>0?'ふえました':'へりました'}。昨年の男子と女子の人数をそれぞれ求めなさい。`,ans:`${N(`男子 ${B(x)} 人`)} 、 ${N(`女子 ${B(y)} 人`)}`,
+ hint:'昨年の人数を文字でおきます。2つ目の式は、全体の人数ではなく「ふえた分とへった分」だけで作ると簡単です。',
+ sol:[`昨年の男子を ${X} 人、女子を ${Y} 人とすると ${X} + ${Y} = ${T}`,`増減だけの式: ${F(p,100)}${X} − ${F(q,100)}${Y} = ${n(D)}。両辺を 100 倍して ${p}${X} − ${q}${Y} = ${n(D*100)}`,`上の式を ${q} 倍してたすと ${p+q}${X} = ${q*T+D*100}、${X} = ${x}、${Y} = ${y}`],
+ alt:`もし全員が ${q}% へったら ${T*q/100} 人へる。実際は${D>0?`${D} 人ふえた`:`${-D} 人しかへらなかった`}ので、その差は ${T*q/100+D} 人。男子は「${q}% へる」はずが「${p}% ふえた」ので、1人あたり ${(p+q)}% 分の差。${T*q/100+D} ÷ ${(p+q)/100} = ${x} 人。`}},
+n7(){const[p,q,a,b]=until(()=>[ri(-5,3),ri(-2,6),pick([-4,-3,-2,-1,1,2,3,4]),ri(-9,9)],([p,q,a,b])=>p<q&&b&&p&&q),u=a*p+b,v=a*q+b;
+ return{par:{p,q,u,v},q:`2点 (${n(p)}, ${n(u)})、(${n(q)}, ${n(v)}) を通る直線の傾きと切片を求めなさい。`,ans:`${N(`傾き ${B(a)}`)} 、 ${N(`切片 ${B(b)}`)}`,hint:`傾きは (${Y}の増加量) ÷ (${X}の増加量) です。`,
+ sol:[`傾きは (${n(v)}${sg(-u)}) ÷ (${n(q)}${sg(-p)}) = ${n(v-u)} ÷ ${q-p} = ${n(a)}`,`${Y} = ${cx(a,X)} + ${bx} に (${n(p)}, ${n(u)}) を代入: ${n(u)} = ${n(a*p)} + ${bx}`,`${bx} = ${n(b)}`],
+ alt:`高校の「直線の方程式」なら、${Y} − ${pn(u)} = ${n(a)}(${X} − ${pn(p)}) と1行で書ける。${X} = 0 を入れれば切片 ${n(b)} が出る。もう1つの点 (${n(q)}, ${n(v)}) を代入して成り立てば正しい。`}},
+n8(){const[a,c,x,y]=until(()=>[pick([-3,-2,-1,1,2,3]),pick([-4,-3,-2,-1,1,2,3,4]),ri(-5,5),ri(-7,7)],([a,c,x,y])=>a!=c&&x&&y&&y-a*x&&y-c*x),b=y-a*x,d=y-c*x;
+ return{par:{a,b,c,d},q:`2直線 ${N(`${Y} = ${cx(a,X)}${sg(b)}`)} と ${N(`${Y} = ${cx(c,X)}${sg(d)}`)} の交点の座標を求めなさい。`,ans:`( ${B(x)} , ${B(y)} )`,hint:'交点は両方の直線の上にあるので、2つの式を連立方程式として解きます。',
+ sol:[`${Y} が等しいので ${cx(a,X)}${sg(b)} = ${cx(c,X)}${sg(d)}`,`${cx(a-c,X)} = ${n(d-b)} より ${X} = ${n(x)}`,`${Y} = ${a==1?'':a==-1?'−':n(a)+'×'}${Math.abs(a)==1&&x>0?x:pn(x)}${sg(b)} = ${n(y)}`],
+ alt:`2つの直線の「差」で考えると速い。${X} = 0 のときの差は ${n(b)}${sg(-d)} = ${n(b-d)}。${X} が 1 ふえるごとに差は ${n(a-c)} ずつ変わる。差が 0 になるのは ${X} = ${n(-(b-d))} ÷ ${pn(a-c)} = ${n(x)} のとき。`}},
+n9(){const[a,c,t,b,d]=until(()=>{const a=ri(1,3),c=ri(1,3),t=ri(1,6),b=ri(-6,6);return[a,c,t,b,b+(a+c)*t]},([a,c,t,b,d])=>b&&d&&d<=20),y=a*t+b,S2=(d-b)*t;
+ return{par:{a,b,c,d},q:`2直線 ${N(`${Y} = ${cx(a,X)}${sg(b)}`)}、${N(`${Y} = ${cx(-c,X)}${sg(d)}`)} と ${Y} 軸とで囲まれた三角形の面積を求めなさい。`,ans:fb(S2,2),hint:`${Y} 軸の上にある辺を底辺と見ます。底辺は切片の差、高さは交点の ${X} 座標です。`,
+ sol:[`交点: ${cx(a,X)}${sg(b)} = ${cx(-c,X)}${sg(d)} より ${X} = ${t}(${Y} = ${n(y)})`,`底辺は切片の差で ${d} − ${pn(b)} = ${d-b}、高さは ${t}`,`面積は ${F(1,2)} × ${d-b} × ${t} = ${ft(S2,2)}`],
+ alt:`公式にすると、面積 = (切片の差)² ÷ (2 × 傾きの差)。(${d-b})${SQ} ÷ (2 × ${a+c}) = ${(d-b)**2} ÷ ${2*(a+c)} = ${ft(S2,2)}。交点を出さなくても求められるので、検算に使える。`}},
+n10(){const[m,k,t]=until(()=>[ri(1,3),ri(1,3),ri(1,4)],([m,k,t])=>m*t<=9),y=m*t,xD=t+y,c=y+k*xD,W=c/k+1,u=Math.min(250/W,140/Math.max(y*1.5,1)),O=[24,160],P=(x,q)=>[O[0]+x*u,O[1]-q*u],top=Math.min(145/u,1e9),A=P(t,y),D=P(xD,y),Bp=P(t,0),C=P(xD,0),e1=Math.min(top/m,W*.8),x0=Math.max(0,(c-top)/k);
+ return{par:{m,k,c},q:`図のように、点 A は直線 ${N(`${Y} = ${cx(m,X)}`)} 上、点 D は直線 ${N(`${Y} = ${cx(-k,X)} + ${c}`)} 上にあり、2点 B、C は ${X} 軸上にあります。四角形 ABCD が正方形のとき、点 A の座標を求めなさい。`,
+ fig:svg(300,182,`${L([8,O[1]],[290,O[1]])}${L([O[0],176],[O[0],8])}${L(P(0,0),P(e1,m*e1))}${L(P(x0,c-k*x0),P(c/k,0))}${L(A,Bp)}${L(A,D)}${L(D,C)}${T(A[0]-9,A[1]-5,'A')}${T(D[0]+10,D[1]-5,'D')}${T(Bp[0],176,'B')}${T(C[0],176,'C')}${T(14,174,'O')}`),
+ ans:`A( ${B(t)} , ${B(y)} )`,hint:`A の ${X} 座標を ${V('t')} とおくと、A(${V('t')}, ${cx(m,V('t'))})。正方形の1辺も ${cx(m,V('t'))} です。`,
+ sol:[`A(${V('t')}, ${cx(m,V('t'))}) とすると、AD = AB = ${cx(m,V('t'))} なので D の ${X} 座標は ${V('t')} + ${cx(m,V('t'))} = ${m+1}${V('t')}`,`D は ${Y} = ${cx(-k,X)} + ${c} 上にあるから ${cx(m,V('t'))} = −${k==1?'':k+'×'}${m+1}${V('t')} + ${c}`,`${m+k*(m+1)}${V('t')} = ${c} より ${V('t')} = ${t}。A(${t}, ${y})`],
+ alt:`相似でも考えられる。A が ${Y} = ${cx(m,X)} の上を動くと、正方形の右上の点 D はいつも直線 ${Y} = ${F(m,m+1)}${X} の上にある。これと ${Y} = ${cx(-k,X)} + ${c} の交点が D(${xD}, ${y})。左へ1辺 ${y} もどれば A(${t}, ${y})。`}},
+n11(){const[p,q,a]=until(()=>{const p=ri(1,5),q=ri(p+1,9);return[p,q,p*q/gcd(p,q)*pick([-3,-2,-1,1,2,3])]},([p,q,a])=>Math.abs(a)>=4&&Math.abs(a)<=60),ng=rnd()<.4,l=ng?-q:p,r=ng?-p:q,lo=Math.min(a/l,a/r),hi=Math.max(a/l,a/r);
+ return{par:{a,l,r},q:`関数 ${N(`${Y} = ${a<0?'−':''}${F(Math.abs(a),X)}`)} について、${X} の変域が ${N(`${n(l)} ≦ ${X} ≦ ${n(r)}`)} のとき、${Y} の変域を求めなさい。`,ans:`${B(lo)} ≦ ${Y} ≦ ${B(hi)}`,hint:`両はしの ${X} を代入します。どちらが大きいかは、出た値を比べて決めます。`,
+ sol:[`${X} = ${n(l)} のとき ${Y} = ${n(a/l)}`,`${X} = ${n(r)} のとき ${Y} = ${n(a/r)}`,`この間でグラフは${a>0?'右下がり':'右上がり'}なので、小さい順に並べて ${n(lo)} ≦ ${Y} ≦ ${n(hi)}`],
+ alt:`比例定数の符号で先に見当がつく。${n(a)} は${a>0?'正':'負'}なので、${X} がふえると ${Y} は${a>0?'へる':'ふえる'}。つまり ${X} の左はしが ${Y} の${a>0?'最大':'最小'}になる。変域が 0 をまたぐときだけは、この方法が使えないので注意。`}},
+n12(){const[p,q,lo,hi]=until(()=>{const p=ri(1,6),hi=ri(3,12),a=p*hi,lo=ri(1,hi-1);return[p,a/lo,lo,hi]},([p,q])=>Number.isInteger(q)&&q>p&&q<=36),a=p*hi;
+ return{par:{p,lo,hi},q:`関数 ${N(`${Y} = ${F(ax,X)}`)}(${ax} > 0)について、${X} の変域が ${N(`${p} ≦ ${X} ≦ ${bx}`)} のとき、${Y} の変域は ${N(`${lo} ≦ ${Y} ≦ ${hi}`)} です。${ax}、${bx} の値を求めなさい。`,ans:`${N(`${ax} = ${B(a)}`)} 、 ${N(`${bx} = ${B(q)}`)}`,
+ hint:`${ax} > 0 の反比例では、${X} がいちばん小さいときに ${Y} がいちばん大きくなります。`,
+ sol:[`${X} = ${p} のとき ${Y} は最大の ${hi}。${ax} = ${p} × ${hi} = ${a}`,`${X} = ${bx} のとき ${Y} は最小の ${lo}`,`${lo} = ${F(a,bx)} より ${bx} = ${a} ÷ ${lo} = ${q}`],
+ alt:`反比例ではいつも「${X}×${Y} = ${ax}」。はしの組は (${p}, ${hi}) と (${bx}, ${lo}) なので、${p}×${hi} = ${bx}×${lo} とおけば、${ax} を出さずに ${bx} = ${q} がすぐ求まる。`}},
+n13(){const N0=pick([20,25,50]),w=pick([5,10,20]),st=pick([0,10,20,40]),f=until(()=>{const v=Array.from({length:4},()=>ri(1,Math.floor(N0*.36)));return[...v,N0-v.reduce((a,b)=>a+b)]},f=>f[4]>0&&f[4]<=N0*.36),k=ri(0,4),r=f[k]*100/N0;
+ return{par:{f,k,N0},q:`次の表は、${N0} 人の記録を度数分布表にまとめたものです。階級の幅と、${st+k*w} 以上 ${st+k*w+w} 未満の階級の相対度数を求めなさい。相対度数は小数第2位まで答えなさい。`,fig:TB(['階級(以上〜未満)','度数(人)'],[...f.map((x,i)=>[`${st+i*w}〜${st+i*w+w}`,x]),['合計',N0]]),
+ ans:`${N(`階級の幅 ${B(w)}`)} 、 ${N(`相対度数 0.${B(String(r).padStart(2,'0'))}`)}`,hint:'相対度数 = その階級の度数 ÷ 度数の合計 です。',
+ sol:[`階級の幅は ${st+w} − ${st} = ${w}`,`その階級の度数は ${f[k]} 人`,`${f[k]} ÷ ${N0} = 0.${String(r).padStart(2,'0')}`],
+ alt:`合計が ${N0} 人なので、1人分は ${100/N0}% にあたる。${f[k]} 人なら ${100/N0} × ${f[k]} = ${r}%。小数にすると 0.${String(r).padStart(2,'0')}。わり算の筆算をしなくてすむ。`}},
+n14(){const f=until(()=>Array.from({length:6},()=>ri(0,8)),f=>{const s=f.reduce((a,b)=>a+b),m=Math.max(...f);return s%2==1&&s>=15&&s<=29&&f.filter(x=>x==m).length==1&&(()=>{let c=0;for(let i=0;i<6;i++){c+=f[i];if(c>=(s+1)/2)return i!=f.indexOf(m)}})()}),s=f.reduce((a,b)=>a+b),mo=f.indexOf(Math.max(...f)),h=(s+1)/2;let c=0,md=0;const cum=f.map(x=>c+=x);md=cum.findIndex(x=>x>=h);
+ return{par:{f},q:`次の表は、あるクラス ${s} 人が1か月に読んだ本の冊数をまとめたものです。最頻値と中央値を求めなさい。`,fig:TB(['冊数(冊)',0,1,2,3,4,5],[['人数(人)',...f]]),ans:`${N(`最頻値 ${B(mo)} 冊`)} 、 ${N(`中央値 ${B(md)} 冊`)}`,hint:'最頻値は、いちばん多い「人数」ではなく、そのときの「冊数」です。',
+ sol:[`人数がいちばん多いのは ${mo} 冊の ${f[mo]} 人。最頻値は ${mo} 冊。`,`${s} 人の真ん中は、少ないほうから ${h} 番目。`,`少ないほうから人数をたすと ${cum.slice(0,md+1).join('、')}。${h} 番目は ${md} 冊の人。`],
+ alt:`中央値は、多いほうから数えても同じになる。多いほうからたすと ${[...f].reverse().slice(0,6-md).reduce((a,x)=>[...a,(a.at(-1)||0)+x],[]).join('、')} で、やはり ${h} 番目は ${md} 冊。両側から数えると、数えまちがいに気づける。`}},
+n15(){const[P,Q,a,b]=until(()=>[pick([20,25,40,50]),pick([10,20,25,40,50]),ri(2,20),ri(2,20)],([P,Q,a,b])=>P!=Q&&a<P*.7&&b<Q*.7&&a*100%P==0&&b*100%Q==0&&(a+b)*100%(P+Q)==0&&a/P!=b/Q),z=x=>'0.'+String(Math.round(x*100)).padStart(2,'0'),r=(a+b)*100/(P+Q);
+ return{par:{P,Q,p:a/P,q:b/Q},q:`A組 ${P} 人と B組 ${Q} 人の通学時間を調べました。「20分以上30分未満」の階級の相対度数は、A組が ${z(a/P)}、B組が ${z(b/Q)} でした。2つの組を合わせたとき、この階級の相対度数を求めなさい。小数第2位まで答えなさい。`,ans:`0.${B(String(r).padStart(2,'0'))}`,hint:'相対度数どうしをたして2でわってはいけません。まず、それぞれの人数にもどします。',
+ sol:[`A組は ${P} × ${z(a/P)} = ${a} 人、B組は ${Q} × ${z(b/Q)} = ${b} 人`,`合わせて ${a+b} 人、全体は ${P+Q} 人`,`${a+b} ÷ ${P+Q} = 0.${String(r).padStart(2,'0')}`],
+ alt:`答えは必ず ${z(Math.min(a/P,b/Q))} と ${z(Math.max(a/P,b/Q))} の間になり、人数の多い${P>Q?'A':'B'}組の値に近い。2つの真ん中は ${((a/P+b/Q)/2).toFixed(3)} なので、それより${P>Q?'A':'B'}組寄りになっていれば合っている。`}},
+n16(){const w=10,[f,x,y]=until(()=>{const f=[ri(1,5),0,ri(3,9),0,ri(1,5)],x=ri(1,9),y=ri(1,9);return[f,x,y]},([f,x,y])=>{const g=[f[0],x,f[2],y,f[4]],s=g.reduce((a,b)=>a+b);return x!=y&&(s==20||s==25||s==30)&&g.reduce((a,v,i)=>a+v*(5+10*i),0)%s==0}),g=[f[0],x,f[2],y,f[4]],s=g.reduce((a,b)=>a+b),m=g.reduce((a,v,i)=>a+v*(5+10*i),0)/s,K=f[0]*5+f[2]*25+f[4]*45,r=s-f[0]-f[2]-f[4];
+ return{par:{f,s,m},q:`次の表は、${s} 人の1日の読書時間を度数分布表にまとめたものです。この表から求めた平均値が ${m} 分のとき、${X}、${Y} の値を求めなさい。`,fig:TB(['階級(分)','度数(人)'],[['0〜10',f[0]],['10〜20',X],['20〜30',f[2]],['30〜40',Y],['40〜50',f[4]],['合計',s]]),
+ ans:`${N(`${X} = ${B(x)}`)} 、 ${N(`${Y} = ${B(y)}`)}`,hint:'「人数の合計」と「階級値 × 度数 の合計」で、式を2つ作ります。',
+ sol:[`人数の合計から ${X} + ${Y} = ${r}`,`階級値は 5、15、25、35、45。${K} + 15${X} + 35${Y} = ${m} × ${s} = ${m*s} より 15${X} + 35${Y} = ${m*s-K}`,`上の式を 15 倍してひくと 20${Y} = ${m*s-K-15*r}、${Y} = ${y}、${X} = ${x}`],
+ alt:`仮平均を 25 分にすると計算が小さくなる。25 分との差は −20、−10、0、10、20。差の合計は (${m} − 25) × ${s} = ${n((m-25)*s)} なので、−${20*f[0]} − 10${X} + 10${Y} + ${20*f[4]} = ${n((m-25)*s)}。つまり ${Y} − ${X} = ${n(y-x)}。和が ${r} とあわせて、すぐに求まる。`}},
+n17(){const r=ri(1,12),S=4*r*r;
+ return{par:{r,S},q:`表面積が ${S}π cm${SQ} の球の体積を求めなさい。円周率は π とします。`,ans:`${fb(4*r*r*r,3)}π cm${sup3}`,hint:`表面積の公式 4π${V('r')}${SQ} から、先に半径を求めます。`,
+ sol:[`4π${V('r')}${SQ} = ${S}π より ${V('r')}${SQ} = ${r*r}、${V('r')} = ${r}`,`体積は ${F(4,3)}π${V('r')}${sup3} = ${F(4,3)} × ${r**3} × π`,`= ${ft(4*r**3,3)}π cm${sup3}`],
+ alt:`半径がわかれば「体積 = 表面積 × 半径 ÷ 3」でも出せる。${S}π × ${r} ÷ 3 = ${ft(4*r**3,3)}π。球を、中心を頂点とする細い角錐の集まりと見ると、角錐の体積の公式と同じ形になる。`}},
+n18(){const[a,b,c]=until(()=>[ri(1,9),ri(1,9),ri(1,9)],([a,b,c])=>a!=b&&b!=c&&a!=c),D=a*a+b*b+c*c,[k,m]=root(D);
+ return{par:{a,b,c},q:`縦 ${a} cm、横 ${b} cm、高さ ${c} cm の直方体があります。この直方体の対角線の長さを求めなさい。`,ans:m==1?`${B(k)} cm`:k==1?`${R(B(m))} cm`:`${B(k)}${R(B(m))} cm`,hint:'まず底面の長方形の対角線を求め、次に高さと組み合わせます。三平方の定理を2回使います。',
+ sol:[`底面の対角線の2乗は ${a*a} + ${b*b} = ${a*a+b*b}`,`直方体の対角線の2乗は ${a*a+b*b} + ${c*c} = ${D}`,`長さは ${m==1?k:k==1?R(m):`${R(D)} = ${k}${R(m)}`} cm`],
+ alt:`1回でまとめると ${R('縦²+横²+高さ²')}。高校では、空間の2点 (0, 0, 0) と (${a}, ${b}, ${c}) の距離として習う。座標が3つになっても、差の2乗をたして ${R('')} をとるのは同じ。`.replace(R(''),'ルート')}},
+n19(){const a=ri(1,15)*2,x=[70,150],s=96,o=[46,-34],P=(i,j,k)=>[x[0]+i*s+j*o[0],x[1]+j*o[1]-k*s],e=[[0,0,0],[1,0,0],[1,1,0],[0,1,0]].map(v=>P(...v)),t=[[0,0,1],[1,0,1],[1,1,1],[0,1,1]].map(v=>P(...v));
+ return{par:{a},q:`図のように、1辺が ${a} cm の立方体を、3点 B、D、E を通る平面で切ります。切り口の図形の面積を求めなさい。`,fig:svg(300,182,`<polygon points="${[t[1],t[3],e[0]].map(v=>v.join()).join(' ')}" fill="currentColor" opacity=".12"/>${L(e[0],e[1])}${L(e[1],e[2])}${L(e[2],e[3],'d')}${L(e[3],e[0],'d')}${L(t[0],t[1])}${L(t[1],t[2])}${L(t[2],t[3])}${L(t[3],t[0])}${L(e[0],t[0])}${L(e[1],t[1])}${L(e[2],t[2])}${L(e[3],t[3],'d')}${L(t[1],t[3])}${L(t[1],e[0])}${L(t[3],e[0],'d')}${T(t[0][0]-10,t[0][1]+2,'A')}${T(t[1][0]+4,t[1][1]+16,'B')}${T(t[2][0]+10,t[2][1]+2,'C')}${T(t[3][0]-4,t[3][1]-5,'D')}${T(e[0][0]-10,e[0][1]+8,'E')}${T(e[1][0]+6,e[1][1]+15,'F')}${T(e[2][0]+11,e[2][1]+5,'G')}${T(e[3][0]-10,e[3][1]-3,'H')}`),
+ ans:`${B(a*a/2)}${R(B(3))} cm${SQ}`,hint:'切り口の3つの辺は、どれも正方形の面の対角線です。',
+ sol:[`BD、DE、EB はどれも1辺 ${a} の正方形の対角線で ${a}${R(2)} cm。切り口は正三角形。`,`正三角形の高さは ${a}${R(2)} × ${F(R(3),2)} = ${cx(a/2,R(6))}`,`面積は ${F(1,2)} × ${a}${R(2)} × ${cx(a/2,R(6))} = ${cx(a*a/2,R(3))} cm${SQ}`],
+ alt:`1辺 s の正三角形の面積は ${F(R(3),4)}s${SQ}。s${SQ} = ${2*a*a} なので ${F(R(3),4)} × ${2*a*a} = ${cx(a*a/2,R(3))}。高校の公式「½×2辺の積×sin60°」と同じもの。s を出さずに s${SQ} のまま使うと、ルートのかけ算がいらない。`}},
+n20(){const s=ri(1,12)*2,u=140,O=[80,20],P=(x,y)=>[O[0]+x*u,O[1]+y*u],A=P(0,0),Bq=P(0,1),C=P(1,1),D=P(1,0),E=P(.5,1),Fq=P(1,.5);
+ return{par:{s},q:`図のように、1辺 ${s} cm の正方形 ABCD があり、辺 BC、CD の中点をそれぞれ E、F とします。AE、EF、AF を折り目として、3点 B、C、D が1点に重なるように組み立てた三角錐の体積を求めなさい。`,fig:svg(300,182,`${L(A,Bq)}${L(Bq,C)}${L(C,D)}${L(D,A)}${L(A,E,'d')}${L(E,Fq,'d')}${L(A,Fq,'d')}${T(A[0]-10,A[1]+4,'A')}${T(Bq[0]-10,Bq[1]+8,'B')}${T(C[0]+11,C[1]+8,'C')}${T(D[0]+11,D[1]+4,'D')}${T(E[0],E[1]+16,'E')}${T(Fq[0]+11,Fq[1]+5,'F')}`),
+ ans:`${fb(s**3,24)} cm${sup3}`,hint:'正方形の角は全部 90° です。重なった点に、直角が3つ集まります。',
+ sol:[`重なった点を P とすると、PE = PF = ${s/2}、PA = ${s}`,`∠B = ∠C = ∠D = 90° なので、PA、PE、PF はたがいに垂直。△PEF を底面、PA を高さと見る。`,`体積は ${F(1,3)} × (${F(1,2)} × ${s/2} × ${s/2}) × ${s} = ${ft(s**3,24)} cm${sup3}`],
+ alt:`体積はいつも「1辺の3乗 ÷ 24」になる。${s}${sup3} ÷ 24 = ${s**3} ÷ 24 = ${ft(s**3,24)}。△AEF を底面にすると高さがすぐにわからないので、直角が集まる点を頂点に選ぶのがこの問題のコツ。`}},
+n21(){const[m,k]=until(()=>[ri(1,6),ri(1,6)],([m,k])=>gcd(m,k)==1),u=2*(2*m+k)*(m+k),A=[92,24],D=[270,24],Bq=[34,150],C=[212,150],E=[92+178*m/(m+k),24],t=m/(2*m+k),Fq=[A[0]+(C[0]-A[0])*t,A[1]+126*t];
+ return{par:{m,k,A,Bq,C,D,E},q:`図の平行四辺形 ABCD で、辺 AD 上に AE : ED = ${m} : ${k} となる点 E をとり、AC と BE の交点を F とします。△AFE の面積は、平行四辺形 ABCD の面積の何倍ですか。`,fig:svg(300,174,`${L(A,D)}${L(D,C)}${L(C,Bq)}${L(Bq,A)}${L(A,C)}${L(Bq,E)}${T(A[0]-6,16,'A')}${T(D[0]+8,18,'D')}${T(Bq[0]-10,158,'B')}${T(C[0]+10,162,'C')}${T(E[0],16,'E')}${T(Fq[0]-14,Fq[1]+12,'F')}`),
+ ans:`${fb(m*m,u)} 倍`,hint:`AE // BC なので、△AFE と △CFB は相似です。まず AF : FC を求めます。`,
+ sol:[`△AFE ∽ △CFB で、AE : CB = ${m} : ${m+k}。だから AF : FC = EF : FB = ${m} : ${m+k}`,`平行四辺形の面積を 1 とすると △ABC = ${F(1,2)}、△ABF = ${F(1,2)} × ${F(m,2*m+k)} = ${ft(m,2*(2*m+k))}`,`△AFE = △ABF × ${F(m,m+k)} = ${ft(m*m,u)}`],
+ alt:`座標でも求められる。A を原点、AD を 1、高さを 1 とおくと、E は AD の ${F(m,m+k)} の位置、F の高さは全体の ${F(m,2*m+k)}。△AFE = ${F(1,2)} × ${F(m,m+k)} × ${F(m,2*m+k)} = ${ft(m*m,u)}。底辺と高さだけですむので、こちらのほうが速いことも多い。`}},
+});
+// 単元: [名前, 標準, 難しめ, 大問1で出る場所]。記録は番号順に残るので、足すときは必ず最後に足す
+const U=[['計算',['c1','c2','c3','n1'],['s1','s2','n2'],0],['2次方程式',['e1','e2'],['s3','s4'],1],['反比例・式の値',['r1','r2','n11'],['s5','s6','n12'],2],['関数 y = ax²',['f1','f2','f3','f4'],['s7','s8','f4'],3],['確率',['p1','p2'],['s9','s10'],4],['代表値・箱ひげ図',['d1','d2','d3'],['s11','s12'],5],['角度',['a1','a2','a3'],['s13','s14','a2'],6],['長さ・面積・表面積',['m1','m2','m3','m4'],['s15','s17','n21','m2'],7],
+['連立方程式',['n3','n4'],['n5','n6'],1],['1次関数',['n7','n8'],['n9','n10'],2],['度数分布・相対度数',['n13','n14'],['n15','n16'],5],['立体の体積・切り口',['n17','n18'],['n19','n20','s16'],7]];
+const ORDER=U.map((_,i)=>i).sort((a,b)=>U[a][3]-U[b][3]||a-b),slotOf=u=>U[u][3];
 const unitOf=g=>U.findIndex(u=>u[1].includes(g)||u[2].includes(g));
 const make=(g,seed)=>{rnd=rng(seed);const q=G[g]();q.key=[...q.ans.matchAll(/\{\{(.+?)\}\}/g)].map(m=>m[1]).join('');return q};
 </script>
@@ -386,11 +511,12 @@ const tidy=(ls,rest)=>{const R={gone:[],add:[],read:[]},go=(g,i)=>{const k=digit
 </script>
 <script>
 {
-const app=document.getElementById('app'),KEY='daimon1.v1',KANA='アイウエオカキクケコ',WHY=['解き方が分からない','計算ミス','読みちがい'];
+const app=document.getElementById('app'),KEY='daimon1.v1',KANA='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポ',WHY=['解き方が分からない','計算ミス','読みちがい'];
 let S={log:U.map(()=>[]),miss:[],exams:[],cur:null},view='home',cur=0,saved=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{try{localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k=='ink'?undefined:v))}catch{saved=false}}};
+const ua=navigator.userAgent,alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;
 // ===== ホーム画面に追加 =====
-const ua=navigator.userAgent,alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1,inapp=/Instagram|FBAN|FBAV|Line\/|Twitter|TikTok|musical_ly/i.test(ua);
+const inapp=/Instagram|FBAN|FBAV|Line\/|Twitter|TikTok|musical_ly/i.test(ua);
 let ask=null,added=false;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(view=='home')render()});
 addEventListener('appinstalled',()=>{ask=null;added=true;if(view=='home')render()});
@@ -408,9 +534,10 @@ const now=()=>S.cur.items[S.cur.i];
 const curve=l=>{let d=`M${l[0]} ${l[1]}`;if(l.length<4)return d+'h.1';for(let i=2;i<l.length-2;i+=2)d+=`Q${l[i]} ${l[i+1]} ${(l[i]+l[i+2])/2} ${(l[i+1]+l[i+3])/2}`;return d+`L${l.at(-2)} ${l.at(-1)}`};
 const myInk=it=>{if(!it.ink?.length)return'';const ys=it.ink.flatMap(l=>l.filter((_,i)=>i%2)),a=Math.max(0,Math.min(...ys)-30),b=Math.max(...ys)+30;
  return`<div style="margin:14px 0"><h2 style="font-size:17px">あなたの計算</h2><svg class="paper" style="background-color:var(--card)" viewBox="0 ${a} 1000 ${b-a}" role="img" aria-label="計算欄に書いた内容">${it.ink.map(l=>`<path d="${curve(l)}"/>`).join('')}</svg></div>`};
-const memo=it=>{if(S.memo===0)return`<div class="memo"><button class="sub" data-do="memo">計算欄をひらく</button></div>`;const k=it.ink?.length;
- return`<section class="memo" aria-label="計算欄"><div class="tools"><button data-do="tool" data-t="pen" class="${tool=='pen'?'c':''}" aria-pressed="${tool=='pen'}">ペン</button><button data-do="tool" data-t="rub" class="${tool=='rub'?'c':''}" aria-pressed="${tool=='rub'}">消しゴム</button><button data-do="undo" id="b-undo" ${undoOf==it&&undo.length?'':'disabled'}>戻す</button><button data-do="wipe" id="b-wipe" ${k?'':'disabled'}>全部消す</button><button data-do="memo">とじる</button></div>
- <canvas id="ink" class="paper" style="aspect-ratio:1/${it.h||.8}" role="img" aria-label="手書きの計算欄"></canvas><div class="tools low"><button data-do="neat" role="switch" aria-checked="${S.neat!==0}">数字を整える: ${S.neat===0?'オフ':'オン'}</button>${(it.h||.8)<2.4?'<button data-do="more">下に広げる</button>':''}</div></section>`};
+let calc=false,tall=false;
+const memo=it=>{const k=it.ink?.length;
+ return`<section aria-label="計算欄"><div class="tools"><button data-do="tool" data-t="pen" class="${tool=='pen'?'c':''}" aria-pressed="${tool=='pen'}">ペン</button><button data-do="tool" data-t="rub" class="${tool=='rub'?'c':''}" aria-pressed="${tool=='rub'}">消しゴム</button><button data-do="undo" id="b-undo" ${undoOf==it&&undo.length?'':'disabled'}>戻す</button><button data-do="wipe" id="b-wipe" ${k?'':'disabled'}>全部消す</button><button data-do="more">${tall?'せまく':'広く'}</button></div>
+ <canvas id="ink" class="paper ${tall?'tall':''}" role="img" aria-label="手書きの計算欄"></canvas></section>`};
 const draw=()=>{const c=document.getElementById('ink');if(!c||!c.clientWidth)return;const it=now(),w=c.clientWidth,d=Math.min(devicePixelRatio||1,3),x=c.getContext('2d');
  c.width=w*d;c.height=c.clientHeight*d;x.setTransform(d*w/1000,0,0,d*w/1000,0,0);x.lineCap=x.lineJoin='round';x.strokeStyle=x.fillStyle=getComputedStyle(c).color;x.lineWidth=2400/w;
  if(!it.ink?.length&&!line){x.globalAlpha=.55;x.font=`${15000/w}px sans-serif`;x.fillText('ここに計算を書けます',45,75);x.globalAlpha=1}
@@ -432,8 +559,17 @@ const seed=()=>Math.floor(Math.random()*2**31),rand=a=>a[Math.floor(Math.random(
 const mm=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 const show=(t,f)=>{let i=0;return t.replace(/\{\{(.+?)\}\}/g,(_,s)=>N([...s].map(c=>f(c,i++)).join('')))};
 const Q=it=>make(it.g,it.s);
-const start=(mode,items,u)=>{S.cur={mode,items:items.map(x=>({...x,a:'',st:0,first:null})),i:0,sec:0,u,lv:S.lv===0?0:1};cur=0;view='play';render();scrollTo(0,0)};
+const start=(mode,items,u)=>{S.cur={mode,items:items.map(x=>({...x,a:'',st:0,first:null})),i:0,sec:0,u,lv:S.lv===0?0:1};cur=0;calc=false;view='play';render();scrollTo(0,0)};
 const goal=c=>c.lv===0?720:900; // 目標の時間(秒)
+// ===== 今日の1問: 日付から決めるので、同じ日ならみんな同じ問題 =====
+const dayNo=(d=new Date)=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+const daily=n=>{const u=ORDER[n*5%U.length],l=U[u][2];return{u,it:{g:l[Math.floor(n/U.length)%l.length],s:n*7919+13}}};
+const dayName=n=>{const d=new Date(n*864e5);return`${d.getUTCMonth()+1}月${d.getUTCDate()}日`};
+const mark=ok=>{const c=S.cur;if(c?.mode!='day'||S.day?.d===c.d)return;S.day={d:c.d,ok:ok?1:0,n:S.day?.d===c.d-1?S.day.n+1:1}};
+let told='';
+const dayBox=()=>{const n=dayNo(),q=daily(n),D=S.day?.d===n?S.day:null,on=S.day&&S.day.d>=n-1?S.day.n:0;
+ return`<section class="sheet day"><div><h2>今日の1問</h2><p>${dayName(n)}、${U[q.u][0]}の問題です。${D?(D.ok?'<b>1回で正解しました。</b>':'<b>今日の分はときました。</b>'):'みんなに同じ問題が出ます。'}</p></div><p class="run"><b>${on}</b>日連続</p>
+ ${D?`<button class="sub" data-do="share">結果を友達に送る</button><button class="sub" data-do="day">もう一度見る</button>${told?`<p class="mute" role="status">${told}</p>`:''}`:'<button class="sub" data-do="day">今日の1問をとく</button>'}</section>`};
 const item=u=>({g:rand(U[u][S.lv===0?1:2]),s:seed()});
 const note=(it,ok)=>{const l=S.log[unitOf(it.g)];l.push(ok?1:0);if(l.length>10)l.shift();const k=S.miss.findIndex(m=>m.g==it.g&&m.s==it.s);
   if(ok){if(k>=0)S.miss.splice(k,1)}else if(k<0){S.miss.push({g:it.g,s:it.s,why:null});if(S.miss.length>60)S.miss.shift()}};
@@ -445,64 +581,136 @@ const solution=(q,it)=>{const m=S.miss.find(m=>m.g==it.g&&m.s==it.s);return`<p c
 
 function home(){
  const e=S.exams.at(-1),c=S.cur,cnt=WHY.map((_,i)=>S.miss.filter(m=>m.why===i).length);
- return`<section class="hero"><h1>大問1ドリル</h1><p>高専入試・数学の小問集合を、本番のように、マス目に数字を入れて練習します。</p>
- <div class="ov" role="img" aria-label="${e?.r?`前回の結果 ${e.ok}問正解`:'問1から問8'}">${U.map((_,i)=>`<i class="${e?.r?.[i]?'y':''}">${i+1}</i>`).join('')}</div>
- <div class="lv" role="group" aria-label="難易度"><button data-do="lv" data-v="0" aria-pressed="${S.lv===0}">標準</button><button data-do="lv" data-v="1" aria-pressed="${S.lv!==0}">難しめ</button></div>
- <button data-do="exam" class="go">本番形式で8問とく</button>
- <p>${e?`前回は8問中${e.ok}問正解、${mm(e.sec)}でした。`:'(1)から(8)まで1問ずつ。目標は'+goal(S)/60+'分です。'}</p></section>
- ${c&&c.mode!='done'?`<button class="sub" data-do="resume">続きから再開する</button>`:''}
- <section class="units"><h2>単元をえらんで練習(${S.lv===0?'標準':'難しめ'})</h2>${U.map((u,i)=>`<button class="mk" data-do="unit" data-u="${i}"><strong>${i+1}</strong><b>${u[0]}</b><span class="bs" role="img" aria-label="直近${S.log[i].length}問中${S.log[i].filter(Boolean).length}問正解">${Array.from({length:10},(_,k)=>`<i class="${S.log[i][k]===1?'y':S.log[i][k]===0?'n':''}"></i>`).join('')}</span></button>`).join('')}
- <p class="mute" style="margin-top:8px">右のバーは直近10問の結果です。ぬりつぶしは正解、赤い枠は不正解。</p></section>
- <section class="sheet fix"><p class="big">${S.miss.length}</p><div><h2>まちがい直し</h2><p>${S.miss.length?`ヒントなしで正解すると消えます。${cnt.some(Boolean)?'<br>'+WHY.map((w,i)=>`${w} ${cnt[i]}問`).join('、'):''}`:'まちがえた問題がここにたまります。'}</p></div>${S.miss.length?'<button class="main" data-do="review">まちがえた問題をとき直す</button>':''}</section>
+ return`<section class="cover"><h1><small>高専入試 数学対策</small>大問1ドリル<small>(${goal(S)/60}分)</small></h1>
+ <div class="note"><h2>注意</h2><ol><li>はじめに問題用紙が出ます。(1)から(8)まで見渡して、どの問題からといてもかまいません。</li><li>マス目のア、イ、ウには、数字か「−」が1つずつ入ります。</li><li>分数は、それ以上約分できない形で答えます。</li><li>√の中は、できるだけ小さい自然数にします。</li></ol></div>
+ <div class="lv" role="group" aria-label="難易度"><span>難易度</span><button data-do="lv" data-v="0" aria-pressed="${S.lv===0}">標準</button><button data-do="lv" data-v="1" aria-pressed="${S.lv!==0}">難しめ</button></div>
+ <button data-do="exam" class="go">始める</button>
+ ${e?`<p class="last">前回 ${e.ok*5}/40点、${mm(e.sec)}${e.r?`</p><p class="last marks">${e.r.map((v,i)=>`<i>(${i+1})<em>${v?'○':'×'}</em></i>`).join('')}`:''}</p>`:''}</section>
+ ${c&&c.mode!='done'?`<button class="sub" style="margin-top:14px" data-do="resume">とちゅうの問題にもどる</button>`:''}
+ ${dayBox()}
+ <section class="units"><h2>単元別(${S.lv===0?'標準':'難しめ'})</h2>${ORDER.map(i=>[U[i],i]).map(([u,i])=>`<button class="mk" data-do="unit" data-u="${i}"><strong>(${slotOf(i)+1})</strong><b>${u[0]}</b><span class="bs" role="img" aria-label="直近${S.log[i].length}問中${S.log[i].filter(Boolean).length}問正解">${Array.from({length:10},(_,k)=>`<i class="${S.log[i][k]===1?'y':S.log[i][k]===0?'n':''}"></i>`).join('')}</span></button>`).join('')}
+ <p class="mute" style="margin-top:8px">(1)〜(8)は、大問1でよく出る場所。右のマークは直近10問の結果。黒は正解、赤の斜線は不正解。</p></section>
+ <section class="sheet"><h2>紙でとく</h2><p>問題と答えを、別々のPDFにできます。難易度は上で選んだ「${S.lv===0?'標準':'難しめ'}」です。</p>
+ <div class="form"><label for="pr-u">内容</label><select id="pr-u"><option value="-1" ${PR().u<0?'selected':''}>本番形式</option>${ORDER.map(u=>`<option value="${u}" ${PR().u==u?'selected':''}>${U[u][0].replace('²','²')}</option>`).join('')}</select><label for="pr-n">量</label><select id="pr-n">${[1,2,3,5].map(n=>`<option value="${n}" ${PR().n==n?'selected':''}>${n}回分(${n*8}問)</option>`).join('')}</select></div>
+ <button class="sub" data-do="makepr">プリントを作る</button>${S.pr?.s?`<button class="sub" style="margin-top:8px" data-do="oldpr">前に作ったプリントを開く(No.${String(S.pr.s).padStart(5,'0')})</button>`:''}</section>
+ <section class="sheet fix"><p class="big">${S.miss.length}</p><div><h2>まちがい直し</h2><p>${S.miss.length?`ヒントなしで正解すると消えます。${cnt.some(Boolean)?'<br>'+WHY.map((w,i)=>`${w} ${cnt[i]}問`).join('、'):''}`:'まちがえた問題がここにたまります。'}</p></div>${S.miss.length?'<button class="sub" data-do="review">まちがえた問題をとき直す</button>':''}</section>
  ${addBox()}
- <section class="units"><h2>高専入試の大問1を練習しよう</h2><p>国立高専の学力選抜では、数学の大問1に、はば広い単元から小問が出ます。このアプリでは、計算、2次方程式、変化の割合、関数 y = ax²、確率、データの活用、角度、図形の長さや面積の問題を、数字を変えて何度でもとけます。</p><p>「標準」は基本の型の確認に、「難しめ」は型を組み合わせた問題の練習に使ってください。どの問題にも、中学範囲の解き方と別解・検算がついています。</p></section>
+ <section class="units"><h2>高専入試の大問1を練習しよう</h2><p>国立高専の学力選抜では、数学の大問1に、はば広い単元から小問が出ます。このアプリでは、過去の大問1に出ていた12の単元の問題を、数字を変えて何度でもとけます。</p><p>「標準」は基本の型の確認に、「難しめ」は型を組み合わせた問題の練習に使ってください。どの問題にも、中学範囲の解き方と別解・検算がついています。</p></section>
  <p class="mute" style="margin-top:18px">問題はすべて自動で作ったオリジナルです。国立高専機構の公式アプリではありません。記録は${saved?'この端末のブラウザにだけ残ります':'この端末では保存できません'}。</p>`}
 
+const off=(c,i)=>c.mode=='exam'?c.items.slice(0,i).reduce((n,x)=>n+Q(x).key.length,0):0; // ア、イ、ウは8問を通して続ける
+function paper(){const c=S.cur,done=c.items.filter(x=>x.a.trim()).length;
+ return`<div class="top"><button data-do="home">やめる</button><span>問題用紙</span><span id="clock">${mm(c.sec)}</span></div>
+ <p class="lead"><span class="no">1</span>次の各問いに答えなさい。</p>
+ ${c.items.map((it,i)=>{const q=Q(it),a=A(it),o=off(c,i);return`<div class="pq" role="button" tabindex="0" data-do="go" data-i="${i}" id="pq${i}"><div class="q">(${i+1}) ${q.q}</div>${q.fig||''}<div class="ans">${show(q.ans,(_,k)=>`<span class="cell ${a[k]!=' '?'in':''}">${a[k]!=' '?a[k]:KANA[o+k]}</span>`)}</div></div>`}).join('')}
+ <div class="stay"><button class="${done==8||c.ask?'main':'sub'}" data-do="grade">${c.ask?'空欄のまま採点する':`採点する(${done}/8問 記入)`}</button></div>`}
 function play(){
- const c=S.cur,it=c.items[c.i],q=Q(it),a=A(it),ex=c.mode=='exam',u=unitOf(it.g),end=!ex&&it.st>1;
- const cells=show(q.ans,(_,i)=>`<button class="cell ${a[i]!=' '?'in':''} ${i==cur&&!end?'cur':''}" data-do="cell" data-i="${i}" aria-label="${KANA[i]}${a[i]!=' '?' '+a[i]:' 空欄'}">${a[i]!=' '?a[i]:KANA[i]}</button>`);
- return`<div class="top"><button data-do="home">やめる</button><span>${ex?'本番形式':c.mode=='review'?`まちがい直し ${c.i+1}/${c.items.length}`:U[u][0]}</span><span id="clock">${mm(c.sec)}</span></div>
+ if(S.cur.mode=='exam'&&S.cur.v!='one')return paper();
+ const c=S.cur,o=off(c,c.i),it=c.items[c.i],q=Q(it),a=A(it),ex=c.mode=='exam',u=unitOf(it.g),end=!ex&&it.st>1;
+ const cells=show(q.ans,(_,i)=>`<button class="cell ${a[i]!=' '?'in':''} ${i==cur&&!end?'cur':''}" data-do="cell" data-i="${i}" aria-label="${KANA[o+i]}${a[i]!=' '?' '+a[i]:' 空欄'}">${a[i]!=' '?a[i]:KANA[o+i]}</button>`);
+ return`<div class="top">${ex?'<button data-do="sheet">問題用紙へ</button>':'<button data-do="home">やめる</button>'}<span>${ex?`(${c.i+1})`:c.mode=='review'?`まちがい直し ${c.i+1}/${c.items.length}`:c.mode=='day'?`今日の1問・${U[u][0]}`:U[u][0]}</span><span id="clock">${mm(c.sec)}</span></div>
  ${ex?`<div class="nav">${c.items.map((x,i)=>`<button data-do="go" data-i="${i}" class="${i==c.i?'c':x.a.trim()?'f':''}" aria-label="問${i+1}${x.a.trim()?' 記入あり':''}">${i+1}</button>`).join('')}</div>`:''}
- <div class="ask"><div class="q">${ex?`(${c.i+1}) `:''}${q.q}</div>${q.fig||''}${end?'':`<div class="ans">${cells}</div>`}</div>
-${end?'':memo(it)}
- ${end?`<div class="sheet"><p class="msg" role="status">${it.st==3?'正解!':'解説'}</p>${myInk(it)}${solution(q,it)}</div>
-   <div class="row" style="margin-top:14px"><button class="main" data-do="next">${c.mode=='review'&&c.i+1==c.items.length?'終わる':'次の問題'}</button></div>`
- :`${!ex&&it.st==1?`<div class="sheet"><p class="msg" role="status">${it.wrong?'まだちがいます。どこで止まったか見てみましょう。':'ヒント'}</p><p class="sol">${q.hint}</p></div>`:''}
- <div class="pad">${['1','2','3','4','5','−','6','7','8','9','0','⌫'].map(k=>`<button data-do="key" data-k="${k}" aria-label="${k=='⌫'?'1つ消す':k=='−'?'マイナス':k}">${k}</button>`).join('')}</div>
- <div class="row" style="margin-top:8px">${ex?(c.i<7?`<button class="main" data-do="go" data-i="${c.i+1}">次の問いへ</button>`:'')+(c.ask?`<button class="main" data-do="grade">空欄のまま採点する</button>`:`<button class="${c.i<7?'sub':'main'}" data-do="grade">採点する</button>`)
- :`<button class="main" data-do="check" ${a.includes(' ')?'disabled style="opacity:.5"':''}>答え合わせ</button>${it.st==0?'<button class="sub" data-do="hint">ヒントを見る</button>':'<button class="sub" data-do="open">解説を見る</button>'}`}</div>`}`}
+ ${end?`<div class="ask"><div class="q"><span class="no">1</span>(${slotOf(u)+1}) ${q.q}</div>${q.fig||''}</div>
+ <div class="sheet"><p class="msg" role="status">${it.st==3?'<span class="ox">○</span> 正解':'解説'}</p>${myInk(it)}${solution(q,it)}</div>
+ <div class="stay"><button class="main" data-do="next">${c.mode=='day'?'ホームへ':c.mode=='review'&&c.i+1==c.items.length?'終わる':'次の問題'}</button></div>`
+ :`<div class="ask" id="ask" tabindex="0" aria-label="問題"><div class="q"><span class="no">1</span>${ex?`(${c.i+1}) `:`(${slotOf(u)+1}) `}${q.q}</div>${q.fig||''}
+ ${!ex&&it.st==1?`<div class="sheet" id="tip" style="padding:14px 16px"><p class="msg" role="status" style="font-size:19px">${it.wrong?'まだちがいます':'ヒント'}</p><p class="sol" style="margin:0;line-height:1.7">${q.hint}</p></div>`:''}</div>
+ <div class="dock">${calc?memo(it):`<div class="ans">${cells}</div>
+ <div class="pad">${['1','2','3','4','5','−','6','7','8','9','0','⌫'].map(k=>`<button data-do="key" data-k="${k}" aria-label="${k=='⌫'?'1つ消す':k=='−'?'マイナス':k}">${k}</button>`).join('')}</div>`}
+ <div class="row">${calc?`<button class="sub" data-do="neat" role="switch" aria-checked="${S.neat!==0}">数字を整える: ${S.neat===0?'オフ':'オン'}</button><button class="main" data-do="memo">答えを入れる</button>`:`<button class="sub" data-do="memo">計算する</button>`
+ +(ex?(c.i<7?`<button class="sub" data-do="sheet">問題用紙へ</button><button class="main" data-do="go" data-i="${c.i+1}">次へ</button>`:'<button class="main" data-do="sheet">問題用紙へ</button>')
+ :`${it.st==0?'<button class="sub" data-do="hint">ヒント</button>':'<button class="sub" data-do="open">解説</button>'}<button class="main" data-do="check" ${a.includes(' ')?'disabled style="opacity:.45"':''}>答え合わせ</button>`)}</div></div>`}`}
 
 function result(){const c=S.cur,ok=c.items.filter(right).length;
  return`<div class="top"><button data-do="home">ホーム</button><span>採点結果</span></div>
- <div class="sheet"><p class="big">${ok} / 8</p><p>${mm(c.sec)} でときました。${c.sec<=goal(c)?`目標の${goal(c)/60}分以内です。`:`目標の${goal(c)/60}分を ${mm(c.sec-goal(c))} こえました。`}</p>
- ${c.items.map((it,i)=>{const q=Q(it),r=right(it);return`<details ${c.open==i?'open':''} data-n="${i}"><summary><span class="ox" aria-label="${r?'正解':'不正解'}">${r?'○':'×'}</span>(${i+1}) ${U[i][0]}</summary><div class="q">${q.q}</div>${q.fig||''}<p class="ans">あなたの答え ${show(q.ans,(_,k)=>A(it)[k]==' '?'□':A(it)[k])}</p>${myInk(it)}${solution(q,it)}<button class="sub" style="margin:12px 0" data-do="unit" data-u="${i}">この単元の類題をとく</button></details>`}).join('')}</div>
+ <div class="sheet"><p class="big">${ok*5}<span style="font-size:20px"> / 40点</span></p><p>8問中${ok}問正解(1問5点)。${mm(c.sec)} でときました。${c.sec<=goal(c)?`目標の${goal(c)/60}分以内です。`:`目標の${goal(c)/60}分を ${mm(c.sec-goal(c))} こえました。`}</p>
+ ${c.items.map((it,i)=>{const q=Q(it),r=right(it);return`<details ${c.open==i?'open':''} data-n="${i}"><summary><span class="ox" aria-label="${r?'正解':'不正解'}">${r?'○':'×'}</span>(${i+1}) ${U[unitOf(it.g)][0]}<span class="took">${it.t?mm(it.t):''}</span></summary><div class="q">${q.q}</div>${q.fig||''}<p class="ans">あなたの答え ${show(q.ans,(_,k)=>A(it)[k]==' '?'□':A(it)[k])}</p>${myInk(it)}${solution(q,it)}<button class="sub" style="margin:12px 0" data-do="unit" data-u="${unitOf(it.g)}">この単元の類題をとく</button></details>`}).join('')}</div>
  <button class="main" style="margin-top:14px" data-do="exam">もう一度、別の8問をとく</button>`}
 
-function render(){if(view!='home'&&!S.cur)view='home';app.innerHTML=view=='home'?home():S.cur.mode=='done'?result():play();draw();save()}
+let tip=false;
+function render(){if(view=='play'&&!S.cur)view='home';const o=document.getElementById('ask'),was=o&&o.dataset.k,y=o?.scrollTop||0;app.innerHTML=view=='home'?home():view=='pr'?printView():S.cur.mode=='done'?result():play();
+ const n=document.getElementById('ask');app.classList.toggle('fit',!!n);if(n){n.dataset.k=S.cur.i+now().g+now().s;if(was===n.dataset.k)n.scrollTop=y;const t=document.getElementById('tip');if(tip&&t)n.scrollTop=t.offsetTop-n.offsetTop-6}tip=false;draw();save()}
 const put=k=>{const c=S.cur,it=c.items[c.i];if(c.mode!='exam'&&it.st>1)return;const a=[...A(it)];
  if(k=='⌫'){if(a[cur]==' '&&cur>0)cur--;a[cur]=' '}else{a[cur]=k;if(cur<a.length-1)cur++}
  it.a=a.join('').trimEnd();c.ask=0;render()};
+// ===== プリント(PDF): 番号 s が同じなら、いつでも同じ問題になる =====
+const PR=()=>({u:-1,n:1,...S.pr});
+const prints=()=>{const P=PR(),R=rng(P.s),pk=a=>a[Math.floor(R()*a.length)],k=P.lv===0?1:2,seen=new Set;
+ return Array.from({length:P.n},(_,t)=>Array.from({length:8},(_,i)=>{const u=P.u<0?pk(ORDER.filter(x=>slotOf(x)==i)):P.u,l=U[u][k];let it,q,c=0;do{it={g:P.u<0?pk(l):l[(t*8+i)%l.length],s:Math.floor(R()*2**31)};q=make(it.g,it.s)}while(seen.has(q.q+(q.fig||''))&&++c<40);seen.add(q.q+(q.fig||''));return{...q,u}}))};
+const prName=()=>{const P=PR();return`大問1ドリル ${P.u<0?'本番形式':U[P.u][0]}(${P.lv===0?'標準':'難しめ'})`};
+const sheetQ=(all,head)=>all.map((l,i)=>{let o=0;return`<div class="pp">${head(i,'')}<p class="lead" style="margin:8px 0 0;font-size:16px"><span class="no">1</span>次の各問いに答えなさい。</p>${l.map((q,j)=>{const b=o;o+=q.key.length;return`<div class="pi">${q.fig||''}<div class="q">(${j+1}) ${q.q}</div><div class="ans">${show(q.ans,(_,k)=>`<span class="cell">${KANA[b+k]}</span>`)}</div></div>`}).join('')}</div>`}).join('');
+const sheetA=(all,head)=>all.map((l,i)=>`<div class="pp">${head(i,' 答えと解き方')}${l.map((q,j)=>`<div class="pa"><p class="ans">(${j+1}) ${show(q.ans,c=>`<span class="a">${c}</span>`)}</p><div class="sol"><ol>${q.sol.map(x=>`<li>${x}</li>`).join('')}</ol><p>別解・検算: ${q.alt}</p></div></div>`).join('')}</div>`).join('');
+const prHead=()=>{const P=PR(),t=prName(),no=String(P.s).padStart(5,'0');return(i,x)=>`<div class="ph"><b>${t}${x}</b><span>${P.n>1?`第${i+1}回 `:''}No.${no}</span></div>`};
+let pdfs={},pdfKey='',said='';
+const pdfBtn=(k,t,c)=>{const f=pdfs[k];return f===undefined?`<button class="${c}" disabled style="opacity:.45">${t}を作っています…</button>`:f===null?`<button class="${c}" data-do="repdf">${t}を作り直す</button>`:`<button class="${c}" data-do="pdf" data-p="${k}">${t}を保存</button>`};
+function printView(){const all=prints(),h=prHead();
+ return`<div class="top"><button data-do="home">もどる</button><span>プリント</span><button data-do="reprint">問題をかえる</button></div>
+ <div class="row" style="margin-top:14px" id="pdfs">${pdfBtn('q','問題のPDF','main')}${pdfBtn('a','答えのPDF','sub')}</div>
+ <p class="mute" style="margin:10px 0 18px" role="status">${said||(ios?'保存を押すと、送り先をえらぶ画面が出ます。「"ファイル"に保存」や「プリント」、LINEなどがえらべます。':'保存を押すと、PDFファイルがダウンロードされます。')}</p>
+ ${sheetQ(all,h)}`}
+// ===== PDFを作る: 画面と同じ組み方でA4に並べ、1枚ずつ絵にしてPDFに入れる(外の部品は使わない) =====
+const PW=794,PH=1123,MX=64,MY=50,SC=2.6;
+const paint=(root,x,ox,oy)=>{const M=(a,b)=>[a-ox,b-oy],vis=getComputedStyle;
+ const path=e=>{const g=k=>+e.getAttribute(k)||0,P=new Path2D;switch(e.tagName){case'path':return new Path2D(e.getAttribute('d'));case'line':P.moveTo(g('x1'),g('y1'));P.lineTo(g('x2'),g('y2'));break;case'circle':P.arc(g('cx'),g('cy'),g('r'),0,7);break;case'ellipse':P.ellipse(g('cx'),g('cy'),g('rx'),g('ry'),0,0,7);break;case'rect':P.rect(g('x'),g('y'),g('width'),g('height'));break;case'polygon':return new Path2D('M'+e.getAttribute('points').trim().split(/\s+/).join('L')+'Z');default:return null}return P};
+ const svg=e=>{const m=e.getScreenCTM();if(!m)return;const c=vis(e),k=Math.sqrt(Math.abs(m.a*m.d-m.b*m.c));
+  if(e.tagName=='text'){const i=e.querySelector('tspan'),q=new DOMPoint(+e.getAttribute('x'),+e.getAttribute('y')).matrixTransform(m),[u,v]=M(q.x,q.y);x.font=`${i?'italic ':''}${parseFloat(c.fontSize)*k}px ${c.fontFamily}`;x.fillStyle='#111';x.textAlign='center';x.fillText(e.textContent,u,v);x.textAlign='left';return}
+  const p=path(e);if(!p)return;const z=new Path2D;z.addPath(p,new DOMMatrix([m.a,m.b,m.c,m.d,m.e-ox,m.f-oy]));const ns=c.vectorEffect=='non-scaling-stroke';
+  x.globalAlpha=+c.opacity;if(c.fill!='none'){x.fillStyle=c.fill;x.fill(z)}if(c.stroke!='none'){x.strokeStyle=c.stroke;x.lineWidth=parseFloat(c.strokeWidth)*(ns?1:k);x.lineJoin=c.strokeLinejoin;x.setLineDash(c.strokeDasharray=='none'?[]:c.strokeDasharray.split(/[ ,]+/).map(v=>parseFloat(v)*k));x.stroke(z);x.setLineDash([])}x.globalAlpha=1};
+ const text=t=>{if(!t.data.trim())return;const c=vis(t.parentElement),R=document.createRange();x.font=`${c.fontStyle} ${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;x.fillStyle=c.color;const up=x.measureText('あ').fontBoundingBoxAscent||parseFloat(c.fontSize)*.88;
+  const put=(a,b)=>{R.setStart(t,a);R.setEnd(t,b);const q=R.getClientRects();if(!q.length)return;const[u,v]=M(q[0].left,q[0].top);x.fillText(t.data.slice(a,b).replace(/\s+/g,' '),u,v+up)};
+  R.selectNodeContents(t);let a=0;while(a<t.length&&/\s/.test(t.data[a]))a++;if(R.getClientRects().length<2)return put(/^\s*\n/.test(t.data)?a:0,t.length);
+  let s0=0,y=null;for(let i=0;i<t.length;i++){R.setStart(t,i);R.setEnd(t,i+1);const q=R.getClientRects();if(!q.length||!q[q.length-1].width)continue;const v=q[q.length-1].top;if(y!==null&&Math.abs(v-y)>3){put(s0,i);s0=i}y=v}put(s0,t.length)};
+ const go=e=>{if(e.nodeType==3)return text(e);if(e.nodeType!=1)return;if(e instanceof SVGElement){if(e.tagName=='svg')return[...e.querySelectorAll('*')].forEach(svg);return}
+  const c=vis(e),b=e.getBoundingClientRect(),[u,v]=M(b.left,b.top),w=k=>c['border'+k+'Style']=='none'?0:parseFloat(c['border'+k+'Width'])||0,f=(k,...q)=>{x.fillStyle=c['border'+k+'Color'];x.fillRect(...q)};
+  if(b.width){const T=w('Top'),B=w('Bottom'),L=w('Left'),Z=w('Right');T&&f('Top',u,v,b.width,T);B&&f('Bottom',u,v+b.height-B,b.width,B);L&&f('Left',u,v,L,b.height);Z&&f('Right',u+b.width-Z,v,Z,b.height)}
+  if(e.tagName=='LI'){const n=[...e.parentElement.children].indexOf(e)+1,q=document.createRange();q.selectNodeContents(e);const z=q.getClientRects()[0];x.font=`${c.fontSize} ${c.fontFamily}`;x.fillStyle=c.color;const m=x.measureText('あ').fontBoundingBoxAscent||12,h=e.firstChild?.nodeType==3?z.top+m:b.top+Math.min(b.height,parseFloat(c.lineHeight))/2+parseFloat(c.fontSize)*.36;const[p,o]=M(b.left,h);x.textAlign='right';x.fillText(n+'.',p-5,o);x.textAlign='left'}
+  e.childNodes.forEach(go)};go(root)};
+const pdfFile=async(html,color)=>{const box=document.createElement('div');box.className='a4';box.innerHTML=html;document.body.append(box);
+ try{await Promise.race([(async()=>{await Promise.all(['400 16px "BIZ UDPMincho"','700 16px "BIZ UDPGothic"','400 16px "BIZ UDPGothic"','400 16px "STIX Two Text"','700 16px "STIX Two Text"','italic 400 16px "STIX Two Text"'].map(f=>document.fonts.load(f,box.textContent.slice(0,6000)).catch(()=>{})));await document.fonts.ready})(),new Promise(f=>setTimeout(f,6000))]);
+  const pages=[];for(const pp of box.children){let cur=[],top=0;for(const e of pp.children){const b=e.getBoundingClientRect();if(!cur.length)top=b.top;else if(b.bottom-top>PH-2*MY){pages.push(cur);cur=[];top=b.top}cur.push(e)}pages.push(cur)}
+  const cv=document.createElement('canvas'),x=cv.getContext('2d',{willReadFrequently:true}),W=cv.width=Math.round(PW*SC),H=cv.height=Math.round(PH*SC),im=[];
+  for(const pg of pages){x.setTransform(1,0,0,1,0,0);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.setTransform(SC,0,0,SC,0,0);const o=box.getBoundingClientRect(),t=pg[0].getBoundingClientRect().top;for(const e of pg)paint(e,x,o.left-MX,t-MY);
+   if(self.CompressionStream){const d=x.getImageData(0,0,W,H).data,n=color?3:1,u=new Uint8Array(W*H*n);for(let i=0,j=0;i<d.length;i+=4)if(color){u[j++]=d[i];u[j++]=d[i+1];u[j++]=d[i+2]}else u[j++]=d[i];im.push(['/FlateDecode',color?'/DeviceRGB':'/DeviceGray',new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer())])}
+   else im.push(['/DCTDecode','/DeviceRGB',new Uint8Array(await(await new Promise(f=>cv.toBlob(f,'image/jpeg',.9))).arrayBuffer())]);
+   await new Promise(f=>setTimeout(f))}
+  cv.width=cv.height=0;const en=new TextEncoder,out=[],pos=[];let len=0;const w=d=>{const b=typeof d=='string'?en.encode(d):d;out.push(b);len+=b.length},ob=(i,...q)=>{pos[i]=len;w(`${i} 0 obj\n`);q.forEach(w);w('\nendobj\n')};
+  w('%PDF-1.4\n');w(new Uint8Array([37,226,227,207,211,10]));ob(1,'<</Type/Catalog/Pages 2 0 R>>');ob(2,`<</Type/Pages/Count ${im.length}/Kids[${im.map((_,i)=>`${3+i*3} 0 R`).join(' ')}]>>`);
+  im.forEach(([f,c,b],i)=>{const k=3+i*3,t='q 595.28 0 0 841.89 0 0 cm /I Do Q';ob(k,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${k+1} 0 R>>>>/Contents ${k+2} 0 R>>`);ob(k+1,`<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/BitsPerComponent 8/ColorSpace${c}/Filter${f}/Length ${b.length}>>\nstream\n`,b,'\nendstream');ob(k+2,`<</Length ${t.length}>>\nstream\n${t}\nendstream`)});
+  const at=len,n=pos.length;w(`xref\n0 ${n}\n0000000000 65535 f \n${pos.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${n}/Root 1 0 R>>\nstartxref\n${at}\n%%EOF`);return new Blob(out,{type:'application/pdf'})}finally{box.remove()}};
+const buildPdf=async()=>{const k=JSON.stringify(S.pr);if(pdfKey===k&&pdfs.a!==null&&pdfs.q!==null)return;pdfKey=k;pdfs={};said='';const all=prints(),h=prHead(),nm=`${prName()}_No${String(PR().s).padStart(5,'0')}`;
+ for(const[f,t,html,c]of[['q','問題',sheetQ,false],['a','答え',sheetA,true]]){let v=null;try{v=new File([await pdfFile(html(all,h),c)],`${nm}_${t}.pdf`.replace(/ /g,'_'),{type:'application/pdf'})}catch(e){console.error(e)}if(pdfKey!==k)return;pdfs[f]=v;const e=document.getElementById('pdfs');if(e)e.innerHTML=pdfBtn('q','問題のPDF','main')+pdfBtn('a','答えのPDF','sub')}};
+const newPrint=o=>{S.pr={...PR(),...o,lv:S.lv===0?0:1,s:1+Math.floor(Math.random()*99998)}};
+addEventListener('change',e=>{if(e.target.id=='pr-u')S.pr={...PR(),u:+e.target.value};else if(e.target.id=='pr-n')S.pr={...PR(),n:+e.target.value};else return;save()});
 const act={
  async install(){const a=ask;ask=null;if(a){a.prompt();await a.userChoice.catch(()=>{});render()}},
+ makepr(){newPrint({});act.oldpr()},oldpr(){view='pr';pdfs=pdfKey===JSON.stringify(S.pr)?pdfs:{};said='';render();scrollTo(0,0);buildPdf()},reprint(){newPrint({});act.oldpr()},repdf(){pdfKey='';act.oldpr()},
+ async pdf(d){const f=pdfs[d.p];if(!f)return;said='';
+  if((ios||alone)&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e?.name=='AbortError')return}
+  const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);said='「'+f.name+'」を保存しました。出てこないときは、SafariやChromeで開いてください。';const m=app.querySelector('[role=status]');if(m)m.textContent=said},
+ day(){told='';const n=dayNo(),q=daily(n);start('day',[q.it],q.u);S.cur.d=n;save()},
+ async share(){const D=S.day,q=daily(D.d),url='https://kosentaisaku.github.io/daimon1/',text=`高専 大問1ドリル 今日の1問(${dayName(D.d)}・${U[q.u][0]})\n${D.ok?'○ 1回で正解':'△ ヒントを見ながら挑戦'}、${D.n}日連続`;
+  try{if(navigator.share){await navigator.share({text,url});return}await navigator.clipboard.writeText(text+'\n'+url);told='結果をコピーしました。LINEなどに貼って送れます。'}catch(e){if(e?.name=='AbortError')return;try{await navigator.clipboard.writeText(text+'\n'+url);told='結果をコピーしました。LINEなどに貼って送れます。'}catch{told='この画面からは送れませんでした。SafariやChromeで開いてください。'}}render()},
  lv(d){S.lv=+d.v;render()},
- memo(){S.memo=S.memo===0?1:0;render()},neat(){S.neat=S.neat===0?1:0;raw=[];render()},tool(d){tool=d.t;render()},more(){const it=now();it.h=Math.round(((it.h||.8)+.4)*10)/10;render()},
+ memo(){calc=!calc;render()},neat(){S.neat=S.neat===0?1:0;raw=[];render()},tool(d){tool=d.t;render()},more(){tall=!tall;render()},
  undo(){const it=now();if(undoOf==it&&undo.length){it.ink=undo.pop();raw=[];render()}},wipe(){const it=now();if(it.ink?.length){keep(it);it.ink=[];render()}},
  home(){view='home';render();scrollTo(0,0)},resume(){view='play';cur=0;render();scrollTo(0,0)},
- exam(){start('exam',U.map((_,i)=>item(i)))},unit(d){start('unit',[item(+d.u)],+d.u)},
+ exam(){start('exam',Array.from({length:8},(_,i)=>item(rand(ORDER.filter(u=>slotOf(u)==i)))))},unit(d){start('unit',[item(+d.u)],+d.u)},
  review(){start('review',[...S.miss].sort(()=>Math.random()-.5).map(m=>({g:m.g,s:m.s})))},
  cell(d){cur=+d.i;render()},key(d){put(d.k)},
- go(d){S.cur.i=+d.i;S.cur.ask=0;cur=0;render();scrollTo(0,0)},
- hint(){const it=S.cur.items[S.cur.i];it.st=1;if(it.first===null){it.first=0;note(it,false)}render()},
+ go(d){const c=S.cur,e=c.v!='one'&&document.getElementById('pq'+d.i)?.getBoundingClientRect();if(e)c.y=scrollY;c.i=+d.i;c.v='one';c.ask=0;cur=0;calc=false;render();scrollTo(0,0);
+  const n=document.getElementById('ask');if(e&&n&&!matchMedia('(prefers-reduced-motion:reduce)').matches)n.animate([{transform:`translateY(${e.top-n.getBoundingClientRect().top}px) scale(.86)`,opacity:.25},{transform:'none',opacity:1}],{duration:230,easing:'cubic-bezier(.2,.8,.2,1)'})},
+ sheet(){const c=S.cur;c.v='all';c.ask=0;calc=false;render();scrollTo(0,c.y||0);const e=document.getElementById('pq'+c.i),b=e.getBoundingClientRect();if(b.top<0||b.bottom>innerHeight-70)e.scrollIntoView({block:'center'})},
+ hint(){const it=S.cur.items[S.cur.i];it.st=1;if(it.first===null){it.first=0;note(it,false);mark(false)}tip=true;calc=false;render()},
  open(){S.cur.items[S.cur.i].st=2;render();scrollTo(0,0)},
- check(){const it=S.cur.items[S.cur.i],r=right(it);if(it.first===null){it.first=r?1:0;note(it,r)}if(r)it.st=3;else{it.st=1;it.wrong=1;it.a='';cur=0}render();if(r)scrollTo(0,0)},
- next(){const c=S.cur;if(c.mode=='review'){if(++c.i>=c.items.length){S.cur=null;view='home'}}else c.items=[{...item(c.u),a:'',st:0,first:null}];cur=0;render();scrollTo(0,0)},
+ check(){const it=S.cur.items[S.cur.i],r=right(it);if(it.first===null){it.first=r?1:0;note(it,r);mark(r)}if(r)it.st=3;else{it.st=1;it.wrong=1;it.a='';cur=0;tip=true}render();if(r)scrollTo(0,0)},
+ next(){const c=S.cur;if(c.mode=='day'){S.cur=null;view='home'}else if(c.mode=='review'){if(++c.i>=c.items.length){S.cur=null;view='home'}}else c.items=[{...item(c.u),a:'',st:0,first:null}];cur=0;render();scrollTo(0,0)},
  grade(){const c=S.cur;if(!c.ask&&c.items.some(it=>A(it).includes(' '))){c.ask=1;return render()}
   c.items.forEach(it=>note(it,right(it)));c.mode='done';S.exams.push({ok:c.items.filter(right).length,sec:c.sec,r:c.items.map(it=>right(it)?1:0)});if(S.exams.length>50)S.exams.shift();render();scrollTo(0,0)},
  why(d){const m=S.miss.find(m=>m.g==d.g&&m.s==d.s);if(m)m.why=+d.w;if(S.cur.mode=='done')S.cur.open=S.cur.items.findIndex(i=>i.g==d.g&&i.s==d.s);render()}};
 app.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)act[b.dataset.do](b.dataset)});
-addEventListener('keydown',e=>{if(view!='play'||!S.cur||S.cur.mode=='done'||e.ctrlKey||e.metaKey)return;const k=e.key=='Backspace'?'⌫':e.key=='-'?'−':e.key;if(/^[0-9−⌫]$/.test(k)){e.preventDefault();put(k)}});
-setInterval(()=>{const c=S.cur;if(view!='play'||!c||c.mode=='done'||document.hidden||(c.mode!='exam'&&c.items[c.i].st>1))return;c.sec++;const k=document.getElementById('clock');if(k)k.textContent=mm(c.sec);if(c.sec%5==0)save()},1000);
-const boot=d=>{try{const o=d?.S||JSON.parse(localStorage.getItem(KEY));if(o?.log)S={...S,...o}}catch{}if(d?.view)view=d.view;cur=d?.cur||0;render()};
+addEventListener('keydown',e=>{const f=document.activeElement;if((e.key=='Enter'||e.key==' ')&&f?.classList.contains('pq')){e.preventDefault();return f.click()}if(S.cur?.mode=='exam'&&S.cur.v!='one')return;if(view!='play'||!S.cur||S.cur.mode=='done'||e.ctrlKey||e.metaKey)return;const k=e.key=='Backspace'?'⌫':e.key=='-'?'−':e.key;if(/^[0-9−⌫]$/.test(k)){e.preventDefault();put(k)}});
+setInterval(()=>{const c=S.cur;if(view!='play'||!c||c.mode=='done'||document.hidden||(c.mode!='exam'&&c.items[c.i].st>1))return;c.sec++;if(c.mode=='exam'&&c.v=='one'){const x=c.items[c.i];x.t=(x.t||0)+1}const k=document.getElementById('clock');if(k)k.textContent=mm(c.sec);if(c.sec%5==0)save()},1000);
+const boot=d=>{try{const o=d?.S||JSON.parse(localStorage.getItem(KEY));if(o?.log)S={...S,...o,log:U.map((_,i)=>o.log[i]||[])}}catch{}if(d?.view)view=d.view;cur=d?.cur||0;render()};
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,view,cur}));h?.ready?h.ready(boot):boot(h?.data);
 }
 </script></body></html>
